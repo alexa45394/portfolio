@@ -318,3 +318,77 @@ dl.info[hidden]:not(:hover, :focus-within) {
   grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
 }
 
+#scrolly-1 {
+  position: relative;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+#scatter-story {
+  flex: 1;
+  max-width: 35rem;
+}
+
+#scatter-plot {
+  flex: 1.4;
+  position: sticky;
+  top: 1rem;
+  height: fit-content;
+}
+
+.step {
+  min-height: 65vh;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  border-left: 4px solid var(--color-accent, steelblue);
+  background: color-mix(in oklch, canvas, canvastext 3%);
+  border-radius: 0.75rem;
+}
+
+#files {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) 4fr;
+  gap: 0.5rem 1rem;
+}
+
+#files > div {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: start;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid color-mix(in oklch, canvastext, transparent 85%);
+}
+
+#files dt {
+  grid-column: 1;
+}
+
+#files dd {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  align-content: start;
+  gap: 0.15em;
+  margin-left: 0;
+}
+
+.loc {
+  display: flex;
+  width: 0.5em;
+  aspect-ratio: 1;
+  background: var(--color);
+  border-radius: 50%;
+}
+
+circle {
+  transition: all 200ms, r 300ms;
+}
+
+@starting-style {
+  circle {
+    r: 0;
+  }
+}

@@ -23,33 +23,40 @@
     represents the number of lines edited in that commit.
   </p>
 
-  <div id="chart"></div>
+  <div id="scrolly-1">
+    <div id="scatter-story"></div>
 
-  <p id="selection-count">No commits selected</p>
+    <div id="scatter-plot">
+      <div id="chart"></div>
 
-  <h2>Language Breakdown for Selection</h2>
-  <dl id="language-breakdown" class="stats"></dl>
+      <p id="selection-count">No commits selected</p>
 
-  <dl id="commit-tooltip" class="info tooltip" hidden>
-    <dt>Commit</dt>
-    <dd>
-      <a href="" id="commit-link" target="_blank" rel="noopener noreferrer"></a>
-    </dd>
+      <h2>Language Breakdown for Selection</h2>
+      <dl id="language-breakdown" class="stats"></dl>
 
-    <dt>Date</dt>
-    <dd id="commit-date"></dd>
+      <dl id="commit-tooltip" class="info tooltip" hidden>
+        <dt>Commit</dt>
+        <dd><a href="" id="commit-link" target="_blank"></a></dd>
 
-    <dt>Time</dt>
-    <dd id="commit-time"></dd>
+        <dt>Date</dt>
+        <dd id="commit-date"></dd>
 
-    <dt>Author</dt>
-    <dd id="commit-author"></dd>
+        <dt>Time</dt>
+        <dd id="commit-time"></dd>
 
-    <dt>Lines edited</dt>
-    <dd id="commit-lines"></dd>
-  </dl>
+        <dt>Author</dt>
+        <dd id="commit-author"></dd>
 
-<script src="../global.js?v=lab6nav2" type="module"></script>
-<script src="main.js?v=lab6nav2" type="module"></script>
+        <dt>Lines edited</dt>
+        <dd id="commit-lines"></dd>
+      </dl>
+    </div>
+  </div>
+
+  <h2>File sizes</h2>
+  <dl id="files"></dl>
+
+  <script src="../global.js?v=lab8" type="module"></script>
+  <script src="main.js?v=lab8" type="module"></script>
 </body>
 </html>
