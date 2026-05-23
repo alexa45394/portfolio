@@ -3,13 +3,12 @@ import scrollama from "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/+esm";
 
 const REPO_URL = "https://github.com/alexa45394/portfolio";
 
+let rawData = [];
+let commits = [];
+let filteredCommits = [];
 let xScale;
 let yScale;
-let commits = [];
-let currentCommits = [];
-let scroller;
-
-const languageColors = d3.scaleOrdinal(d3.schemeTableau10);
+let brushBehavior;
 
 async function loadData() {
   const data = await d3.csv("loc.csv", (row) => ({
@@ -55,79 +54,65 @@ function processCommits(data) {
     .sort((a, b) => d3.ascending(a.datetime, b.datetime));
 }
 
-function getVisibleLines(visibleCommits) {
+function visibleLines(visibleCommits) {
   return visibleCommits.flatMap((d) => d.lines);
 }
 
-function renderCommitInfo(visibleCommits) {
-  const data = getVisibleLines(visibleCommits);
+function renderCommitInfo(data, visibleCommits) {
   const stats = d3.select("#stats");
   stats.selectAll("*").remove();
 
-  if (data.length === 0) {
-    stats.append("p").text("No code has been added yet.");
+  if (!data.length || !visibleCommits.length) {
+    stats.append("p").text("No commits visible yet.");
     return;
   }
 
-  const fileLengths = d3.rollups(
+  const files = d3.rollups(
     data,
-    (v) => d3.max(v, (d) => d.line),
+    (v) => v.length,
     (d) => d.file
   );
 
-  const workByPeriod = d3.rollups(
-    data,
-    (v) => v.length,
-    (d) => d.datetime.toLocaleString("en", { dayPeriod: "short" })
-  );
-
-  const workByDay = d3.rollups(
-    data,
-    (v) => v.length,
-    (d) => d.datetime.toLocaleString("en", { weekday: "long" })
-  );
-
-  const longestFile = d3.greatest(fileLengths, (d) => d[1]);
-  const maxPeriod = d3.greatest(workByPeriod, (d) => d[1])?.[0];
-  const maxDay = d3.greatest(workByDay, (d) => d[1])?.[0];
+  const longestFile = d3.greatest(files, (d) => d[1]);
 
   const statsData = [
-    ["Visible LOC", data.length],
-    ["Visible commits", visibleCommits.length],
-    ["Files", d3.group(data, (d) => d.file).size],
-    ["Authors", d3.group(data, (d) => d.author).size],
-    ["Average line length", d3.format(".1f")(d3.mean(data, (d) => d.length))],
+    ["Commits", visibleCommits.length],
+    ["Files", files.length],
+    ["Total LOC", data.length],
     ["Max depth", d3.max(data, (d) => d.depth)],
-    ["Longest file", `${longestFile?.[0] ?? "N/A"} (${longestFile?.[1] ?? 0})`],
-    ["Most work done", `${maxPeriod ?? "N/A"} on ${maxDay ?? "N/A"}`],
+    ["Longest line", d3.max(data, (d) => d.length)],
+    ["Max lines", longestFile?.[1] ?? 0],
   ];
 
   const dl = stats.append("dl").attr("class", "stats");
 
   for (const [label, value] of statsData) {
-    const item = dl.append("div").attr("class", "stat");
-    item.append("dt").html(label === "Visible LOC" ? 'Visible <abbr title="Lines of code">LOC</abbr>' : label);
-    item.append("dd").text(value);
+    dl.append("dt").html(
+      label === "Total LOC"
+        ? 'Total <abbr title="Lines of code">LOC</abbr>'
+        : label
+    );
+    dl.append("dd").text(value);
   }
 }
 
 function renderTooltipContent(commit) {
-  if (!commit || Object.keys(commit).length === 0) return;
+  if (!commit) return;
 
   const link = document.getElementById("commit-link");
   const date = document.getElementById("commit-date");
-  const time = document.getElementById("commit-time");
+  const time = document.getElementById("commit-tooltip-time");
   const author = document.getElementById("commit-author");
   const lines = document.getElementById("commit-lines");
 
   link.href = commit.url;
   link.textContent = commit.id.slice(0, 7);
 
-  date.textContent = commit.datetime?.toLocaleString("en", {
+  date.textContent = commit.datetime.toLocaleString("en", {
     dateStyle: "full",
   });
 
-  time.textContent = commit.datetime?.toLocaleString("en", {
+  time.textContent = commit.datetime.toLocaleString("en", {
     timeStyle: "short",
   });
 
@@ -146,23 +131,6 @@ function updateTooltipPosition(event) {
   tooltip.style.top = `${event.clientY + 14}px`;
 }
 
-function paddedDateDomain(visibleCommits) {
-  const extent = d3.extent(visibleCommits, (d) => d.datetime);
-  const start = extent[0];
-  const end = extent[1];
-
-  if (!start || !end) {
-    const now = new Date();
-    return [d3.timeDay.offset(now, -1), d3.timeDay.offset(now, 1)];
-  }
-
-  if (+start === +end) {
-    return [d3.timeDay.offset(start, -1), d3.timeDay.offset(end, 1)];
-  }
-
-  return [start, end];
-}
-
 function isCommitSelected(selection, commit) {
   if (!selection) return false;
 
@@ -175,7 +143,7 @@ function isCommitSelected(selection, commit) {
 
 function renderSelectionCount(selection) {
   const selectedCommits = selection
-    ? currentCommits.filter((d) => isCommitSelected(selection, d))
+    ? filteredCommits.filter((d) => isCommitSelected(selection, d))
     : [];
 
   const countElement = document.querySelector("#selection-count");
@@ -186,7 +154,7 @@ function renderSelectionCount(selection) {
 
 function renderLanguageBreakdown(selection) {
   const selectedCommits = selection
-    ? currentCommits.filter((d) => isCommitSelected(selection, d))
+    ? filteredCommits.filter((d) => isCommitSelected(selection, d))
     : [];
 
   const container = document.getElementById("language-breakdown");
@@ -213,8 +181,139 @@ function renderLanguageBreakdown(selection) {
   }
 }
 
-function attachCircleEvents(selection) {
-  selection
+function renderScatterPlot(visibleCommits) {
+  const width = 1000;
+  const height = 520;
+  const margin = { top: 20, right: 20, bottom: 40, left: 52 };
+
+  const usableArea = {
+    top: margin.top,
+    right: width - margin.right,
+    bottom: height - margin.bottom,
+    left: margin.left,
+    width: width - margin.left - margin.right,
+    height: height - margin.top - margin.bottom,
+  };
+
+  const svg = d3
+    .select("#chart")
+    .append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .style("overflow", "visible");
+
+  xScale = d3
+    .scaleTime()
+    .domain(d3.extent(visibleCommits, (d) => d.datetime))
+    .range([usableArea.left, usableArea.right])
+    .nice();
+
+  yScale = d3
+    .scaleLinear()
+    .domain([0, 24])
+    .range([usableArea.bottom, usableArea.top]);
+
+  const gridlines = svg
+    .append("g")
+    .attr("class", "gridlines")
+    .attr("transform", `translate(${usableArea.left}, 0)`);
+
+  gridlines.call(
+    d3.axisLeft(yScale).tickFormat("").tickSize(-usableArea.width)
+  );
+
+  svg
+    .append("g")
+    .attr("class", "x-axis")
+    .attr("transform", `translate(0, ${usableArea.bottom})`);
+
+  svg
+    .append("g")
+    .attr("class", "y-axis")
+    .attr("transform", `translate(${usableArea.left}, 0)`)
+    .call(
+      d3
+        .axisLeft(yScale)
+        .tickFormat((d) => String(d % 24).padStart(2, "0") + ":00")
+    );
+
+  svg.append("g").attr("class", "dots");
+  svg.append("g").attr("class", "brush");
+
+  brushBehavior = d3
+    .brush()
+    .extent([
+      [usableArea.left, usableArea.top],
+      [usableArea.right, usableArea.bottom],
+    ])
+    .on("start brush end", brushed);
+
+  function brushed(event) {
+    const selection = event.selection;
+
+    d3.select("#chart")
+      .selectAll("circle")
+      .classed("selected", (d) => isCommitSelected(selection, d));
+
+    renderSelectionCount(selection);
+    renderLanguageBreakdown(selection);
+  }
+
+  updateScatterPlot(visibleCommits);
+}
+
+function updateScatterPlot(visibleCommits) {
+  if (!visibleCommits.length) return;
+
+  const width = 1000;
+  const height = 520;
+  const margin = { top: 20, right: 20, bottom: 40, left: 52 };
+
+  const usableArea = {
+    top: margin.top,
+    right: width - margin.right,
+    bottom: height - margin.bottom,
+    left: margin.left,
+    width: width - margin.left - margin.right,
+    height: height - margin.top - margin.bottom,
+  };
+
+  const svg = d3.select("#chart").select("svg");
+
+  xScale.domain(d3.extent(visibleCommits, (d) => d.datetime)).nice();
+
+  const [minLines, maxLines] = d3.extent(visibleCommits, (d) => d.totalLines);
+  const rScale = d3
+    .scaleSqrt()
+    .domain([minLines ?? 1, maxLines ?? 1])
+    .range([3, 30]);
+
+  svg
+    .select("g.x-axis")
+    .call(d3.axisBottom(xScale).ticks(6));
+
+  const sortedCommits = d3.sort(visibleCommits, (d) => -d.totalLines);
+
+  svg
+    .select("g.dots")
+    .selectAll("circle")
+    .data(sortedCommits, (d) => d.id)
+    .join(
+      (enter) =>
+        enter
+          .append("circle")
+          .attr("cx", (d) => xScale(d.datetime))
+          .attr("cy", (d) => yScale(d.hourFrac))
+          .attr("r", 0)
+          .attr("fill", "steelblue")
+          .style("fill-opacity", 0.7),
+      (update) => update,
+      (exit) => exit.remove()
+    )
+    .attr("cx", (d) => xScale(d.datetime))
+    .attr("cy", (d) => yScale(d.hourFrac))
+    .attr("r", (d) => rScale(d.totalLines))
+    .attr("fill", "steelblue")
+    .style("fill-opacity", 0.7)
     .on("mouseenter", (event, commit) => {
       d3.select(event.currentTarget).style("fill-opacity", 1);
       renderTooltipContent(commit);
@@ -228,146 +327,34 @@ function attachCircleEvents(selection) {
       d3.select(event.currentTarget).style("fill-opacity", 0.7);
       updateTooltipVisibility(false);
     });
-}
 
-function renderScatterPlot(initialCommits) {
-  const width = 1000;
-  const height = 600;
-  const margin = { top: 20, right: 20, bottom: 45, left: 55 };
-
-  const usableArea = {
-    top: margin.top,
-    right: width - margin.right,
-    bottom: height - margin.bottom,
-    left: margin.left,
-    width: width - margin.left - margin.right,
-    height: height - margin.top - margin.bottom,
-  };
-
-  d3.select("#chart").selectAll("*").remove();
-
-  const svg = d3
-    .select("#chart")
-    .append("svg")
-    .attr("viewBox", `0 0 ${width} ${height}`)
-    .attr("role", "img")
-    .attr("aria-label", "Scatter plot of commits by date and time of day");
-
-  xScale = d3
-    .scaleTime()
-    .domain(paddedDateDomain(initialCommits))
-    .range([usableArea.left, usableArea.right])
-    .nice();
-
-  yScale = d3
-    .scaleLinear()
-    .domain([0, 24])
-    .range([usableArea.bottom, usableArea.top]);
-
-  svg
-    .append("g")
-    .attr("class", "gridlines")
-    .attr("transform", `translate(${usableArea.left}, 0)`)
-    .call(d3.axisLeft(yScale).tickFormat("").tickSize(-usableArea.width));
-
-  svg
-    .append("g")
-    .attr("class", "x-axis")
-    .attr("transform", `translate(0, ${usableArea.bottom})`)
-    .call(d3.axisBottom(xScale));
-
-  svg
-    .append("g")
-    .attr("class", "y-axis")
-    .attr("transform", `translate(${usableArea.left}, 0)`)
-    .call(
-      d3
-        .axisLeft(yScale)
-        .tickFormat((d) => String(d % 24).padStart(2, "0") + ":00")
-    );
-
-  function brushed(event) {
-    const selection = event.selection;
-
-    d3.select("#chart")
-      .selectAll("circle")
-      .classed("selected", (d) => isCommitSelected(selection, d));
-
-    renderSelectionCount(selection);
-    renderLanguageBreakdown(selection);
-  }
-
-  svg.append("g").attr("class", "brush").call(d3.brush().on("start brush end", brushed));
-  svg.append("g").attr("class", "dots");
-
-  updateScatterPlot(initialCommits);
-}
-
-function updateScatterPlot(visibleCommits) {
-  currentCommits = visibleCommits;
-
-  const svg = d3.select("#chart").select("svg");
-  if (svg.empty()) return;
-
-  xScale.domain(paddedDateDomain(visibleCommits)).nice();
-
-  const [minLines, maxLines] = d3.extent(visibleCommits, (d) => d.totalLines);
-  const rScale = d3
-    .scaleSqrt()
-    .domain([minLines ?? 0, maxLines ?? 1])
-    .range([3, 30]);
-
-  svg.select("g.x-axis").call(d3.axisBottom(xScale));
-
-  const sortedCommits = d3.sort(visibleCommits, (d) => -d.totalLines);
-
-  const circles = svg
-    .select("g.dots")
-    .selectAll("circle")
-    .data(sortedCommits, (d) => d.id)
-    .join(
-      (enter) =>
-        enter
-          .append("circle")
-          .attr("cx", (d) => xScale(d.datetime))
-          .attr("cy", (d) => yScale(d.hourFrac))
-          .attr("r", 0)
-          .attr("fill", "steelblue")
-          .style("fill-opacity", 0.7)
-          .call(attachCircleEvents),
-      (update) => update,
-      (exit) => exit.attr("r", 0).remove()
-    );
-
-  circles
-    .attr("cx", (d) => xScale(d.datetime))
-    .attr("cy", (d) => yScale(d.hourFrac))
-    .attr("r", (d) => rScale(d.totalLines));
+  svg.select("g.brush").call(brushBehavior);
 
   svg.select("g.dots").raise();
   renderSelectionCount(null);
-  document.getElementById("language-breakdown").innerHTML = "";
+  renderLanguageBreakdown(null);
 }
 
 function updateFileDisplay(visibleCommits) {
-  const lines = getVisibleLines(visibleCommits);
+  const lines = visibleLines(visibleCommits);
 
   const files = d3
     .groups(lines, (d) => d.file)
     .map(([name, lines]) => ({ name, lines }))
     .sort((a, b) => b.lines.length - a.lines.length);
 
+  const colors = d3.scaleOrdinal(d3.schemeTableau10);
+
   const filesContainer = d3
     .select("#files")
-    .selectAll("div.file-row")
+    .selectAll("div")
     .data(files, (d) => d.name)
     .join(
-      (enter) => {
-        const div = enter.append("div").attr("class", "file-row");
-        div.append("dt").append("code");
-        div.append("dd");
-        return div;
-      },
+      (enter) =>
+        enter.append("div").call((div) => {
+          div.append("dt").append("code");
+          div.append("dd");
+        }),
       (update) => update,
       (exit) => exit.remove()
     );
@@ -378,44 +365,96 @@ function updateFileDisplay(visibleCommits) {
 
   filesContainer
     .select("dd")
-    .selectAll("div.loc")
-    .data((d) => d.lines, (d) => `${d.commit}-${d.file}-${d.line}`)
+    .selectAll("div")
+    .data((d) => d.lines)
     .join("div")
     .attr("class", "loc")
-    .attr("style", (d) => `--color: ${languageColors(d.type)}`)
-    .attr("title", (d) => `${d.file}, line ${d.line}, ${d.type}`);
+    .attr("style", (d) => `--color: ${colors(d.type)}`);
 }
 
-function makeScrollySteps() {
-  const story = d3.select("#scatter-story");
-  story.selectAll("*").remove();
+function updateEverything(nextCommits, options = {}) {
+  filteredCommits = nextCommits.length ? nextCommits : commits.slice(0, 1);
+  const lines = visibleLines(filteredCommits);
 
+  renderCommitInfo(lines, filteredCommits);
+  updateFileDisplay(filteredCommits);
+  updateScatterPlot(filteredCommits);
+
+  if (options.updateSlider !== false) {
+    updateSliderFromDate(filteredCommits.at(-1).datetime);
+  }
+}
+
+function updateSliderFromDate(date) {
+  const slider = document.getElementById("commit-progress");
+  const timeOutput = document.getElementById("commit-current-time");
+
+  const timeScale = d3
+    .scaleTime()
+    .domain(d3.extent(commits, (d) => d.datetime))
+    .range([0, 100]);
+
+  slider.value = timeScale(date);
+  timeOutput.textContent = date.toLocaleString("en", {
+    dateStyle: "long",
+    timeStyle: "short",
+  });
+}
+
+function setupSlider() {
+  const slider = document.getElementById("commit-progress");
+  const timeOutput = document.getElementById("commit-current-time");
+
+  const timeScale = d3
+    .scaleTime()
+    .domain(d3.extent(commits, (d) => d.datetime))
+    .range([0, 100]);
+
+  function onSliderInput() {
+    const commitMaxTime = timeScale.invert(Number(slider.value));
+
+    timeOutput.textContent = commitMaxTime.toLocaleString("en", {
+      dateStyle: "long",
+      timeStyle: "short",
+    });
+
+    const nextCommits = commits.filter((d) => d.datetime <= commitMaxTime);
+    updateEverything(nextCommits, { updateSlider: false });
+  }
+
+  slider.addEventListener("input", onSliderInput);
+  onSliderInput();
+}
+
+function setupScrollytelling() {
   const stepCount = Math.min(8, commits.length);
-  const checkpoints = d3.range(stepCount).map((i) => {
+  const stepCommits = Array.from({ length: stepCount }, (_, i) => {
     const index = stepCount === 1 ? 0 : Math.round((i * (commits.length - 1)) / (stepCount - 1));
     return commits[index];
   });
 
-  story
+  const uniqueStepCommits = Array.from(
+    new Map(stepCommits.map((commit) => [commit.id, commit])).values()
+  );
+
+  d3.select("#scatter-story")
     .selectAll(".step")
-    .data(checkpoints, (d) => d.id)
+    .data(uniqueStepCommits, (d) => d.id)
     .join("div")
     .attr("class", "step")
     .html((d, i) => {
-      const visibleCommits = commits.filter((commit) => commit.datetime <= d.datetime);
-      const visibleLines = getVisibleLines(visibleCommits);
-      const fileCount = d3.group(visibleLines, (line) => line.file).size;
+      const visible = commits.filter((commit) => commit.datetime <= d.datetime);
+      const lines = visibleLines(visible);
+      const fileCount = d3.group(lines, (line) => line.file).size;
 
       return `
-        <p class="step-kicker">Step ${i + 1} of ${checkpoints.length}</p>
+        <p class="step-label">Step ${i + 1} of ${uniqueStepCommits.length}</p>
         <p>
           By ${d.datetime.toLocaleString("en", {
             dateStyle: "long",
             timeStyle: "short",
-          })}, the project had
-          <strong>${visibleCommits.length}</strong> visible commits and
-          <strong>${visibleLines.length}</strong> lines across
-          <strong>${fileCount}</strong> files.
+          })}, the project had <strong>${visible.length}</strong> visible commits and
+          <strong>${lines.length}</strong> lines across <strong>${fileCount}</strong> files.
         </p>
         <p>
           The chart updates to show the commits that existed by this point in the codebase.
@@ -423,53 +462,41 @@ function makeScrollySteps() {
       `;
     });
 
-  return checkpoints;
-}
+  function onStepEnter(response) {
+    const commit = response.element.__data__;
+    const nextCommits = commits.filter((d) => d.datetime <= commit.datetime);
 
-function updateToCommit(commit) {
-  const visibleCommits = commits.filter((d) => d.datetime <= commit.datetime);
+    document
+      .querySelectorAll("#scatter-story .step")
+      .forEach((step) => step.classList.remove("is-active"));
+    response.element.classList.add("is-active");
 
-  updateScatterPlot(visibleCommits);
-  updateFileDisplay(visibleCommits);
-  renderCommitInfo(visibleCommits);
-}
+    updateEverything(nextCommits);
+  }
 
-function setupScrollytelling(checkpoints) {
-  if (scroller) scroller.destroy();
-
-  scroller = scrollama();
-
-  scroller
+  scrollama()
     .setup({
       container: "#scrolly-1",
       step: "#scrolly-1 .step",
       offset: 0.55,
     })
-    .onStepEnter((response) => {
-      d3.selectAll(".step").classed("is-active", false);
-      d3.select(response.element).classed("is-active", true);
-      updateToCommit(response.element.__data__);
-    });
-
-  window.addEventListener("resize", scroller.resize);
-
-  if (checkpoints.length > 0) {
-    d3.select(".step").classed("is-active", true);
-    updateToCommit(checkpoints[0]);
-  }
+    .onStepEnter(onStepEnter);
 }
 
 try {
-  const data = await loadData();
-  commits = processCommits(data);
+  rawData = await loadData();
+  commits = processCommits(rawData);
 
-  if (commits.length === 0) {
-    throw new Error("No commits found in loc.csv.");
+  if (!commits.length) {
+    throw new Error("No commits found in loc.csv");
   }
 
-  const checkpoints = makeScrollySteps();
-  renderScatterPlot([checkpoints[0]]);
-  setupScrollytelling(checkpoints);
+  filteredCommits = commits.slice();
+
+  renderScatterPlot(filteredCommits);
+  setupSlider();
+  setupScrollytelling();
+  updateEverything(filteredCommits);
 } catch (error) {
   console.error(error);
   document.querySelector("#stats").innerHTML = `
