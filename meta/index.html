@@ -4,23 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meta Analysis</title>
-  <link rel="stylesheet" href="../style.css?v=lab6" />
+  <link rel="stylesheet" href="../style.css?v=lab8-clean" />
 </head>
 <body>
   <h1>Meta Analysis</h1>
 
   <p class="meta-intro">
     This page analyzes the code in my portfolio repository. It uses D3 to summarize
-    lines of code and visualize when commits were made.
+    lines of code, show when commits happened, and explain how the codebase changed over time.
   </p>
 
   <h2>Summary Stats</h2>
   <div id="stats"></div>
 
-  <h2>Commits by Time of Day</h2>
+  <h2>Codebase Evolution</h2>
   <p>
-    Each dot represents a commit that still affects the current codebase. Dot size
-    represents the number of lines edited in that commit.
+    Scroll through the story on the left. The scatter plot updates as the project moves forward in time.
+    Each dot represents a commit, and larger dots represent commits that edited more lines.
   </p>
 
   <div id="scrolly-1">
@@ -54,9 +54,12 @@
   </div>
 
   <h2>File sizes</h2>
+  <p>
+    Each small dot below represents one line of code. The files are sorted from largest to smallest.
+  </p>
   <dl id="files"></dl>
 
-  <script src="../global.js?v=lab8" type="module"></script>
-  <script src="main.js?v=lab8" type="module"></script>
+  <script src="../global.js?v=lab8-clean" type="module"></script>
+  <script src="main.js?v=lab8-clean" type="module"></script>
 </body>
 </html>
