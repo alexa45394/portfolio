@@ -3,31 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CV</title>
+  <title>Resume · Alexa Maxon</title>
   <link rel="stylesheet" href="style.css" />
-  <script type="module" src="global.js"></script>
 </head>
 <body>
-  <h1>CV</h1>
+  <h1>Resume</h1>
+  <p class="lede">Data science student at UC San Diego, focused on machine learning, data visualization, and quantitative finance. <button class="star-find" data-star="cv">★</button></p>
 
-  <section>
-    <h2>Education</h2>
-    <p>University of California, San Diego — Data Science B.S.</p>
-  </section>
+  <div class="cv">
+    <section>
+      <h2>Education</h2>
+      <div>
+        <div class="cv-item">
+          <h3>University of California, San Diego</h3>
+          <p>B.S. Data Science</p>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Skills</h2>
-    <p>Python, R, SQL, HTML, CSS, Git, GitHub</p>
-  </section>
+    <section>
+      <h2>Research &amp; labs</h2>
+      <div>
+        <div class="cv-item todo">
+          <h3>Lab name (to fill in)</h3>
+          <p>Role, dates, and one line on what you do there.</p>
+        </div>
+        <div class="cv-item">
+          <h3>Black-Scholes error margin research</h3>
+          <p>Where Black-Scholes pricing errors widen, and how to study mispricing patterns.</p>
+        </div>
+        <div class="cv-item">
+          <h3>Momentum research</h3>
+          <p>Group project on momentum effects in a financial setting.</p>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>Projects</h2>
-    <p>Finance news RAG project, Alzheimer’s prediction model, Kaggle commodities project</p>
-  </section>
+    <section>
+      <h2>Selected projects</h2>
+      <div>
+        <div class="cv-item">
+          <h3>Finance news RAG</h3>
+          <p>Retrieval-augmented summaries of finance news and market events.</p>
+        </div>
+        <div class="cv-item">
+          <h3>Alzheimer's prediction model</h3>
+          <p>ML on cleaned and merged clinical datasets.</p>
+        </div>
+        <div class="cv-item">
+          <h3>Kaggle commodities forecasting</h3>
+          <p>Time-series forecasting on commodity data.</p>
+        </div>
+        <p><a href="projects/">Everything else</a></p>
+      </div>
+    </section>
 
-  <section>
-    <h2>Interests</h2>
-    <p>Machine learning, data visualization, quantitative finance, Japanese language learning</p>
-  </section>
+    <section>
+      <h2>Skills</h2>
+      <div>
+        <div class="cv-item">
+          <h3>Languages</h3>
+          <p>Python, R, SQL, JavaScript, HTML, CSS</p>
+        </div>
+        <div class="cv-item">
+          <h3>Data &amp; ML</h3>
+          <p>pandas, NumPy, scikit-learn, D3, Git</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Interests</h2>
+      <div>
+        <p>Machine learning, data visualization, quantitative finance, illustration, puzzles and games, Japanese.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="global.js" type="module"></script>
 </body>
 </html>

@@ -3,24 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alexa: Personal site and portfolio</title>
+  <title>Alexa Maxon</title>
+  <meta name="description" content="Alexa Maxon: data science student at UC San Diego. Machine learning, data visualization, quantitative finance, and drawing." />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-  <h1>Alexandra Maxon</h1>
-  <p>
-    I am a UCSD Data Science student interested in machine learning, data visualization, and quantitative finance.
-  </p>
-  <img src="images/me.jpg" alt="Photo of me" />
+  <section class="intro">
+    <div>
+      <h1>Alexa Maxon</h1>
+      <p class="lede">
+        I'm a data science student at UC San Diego. I like taking a messy question,
+        finding the data that answers it, and making the answer something you can see.
+      </p>
+      <p>
+        Most of what I build sits where machine learning, data visualization, and
+        markets overlap. Outside of that I draw, study Japanese, and make puzzles and games.
+        This site is where all of it lives, including the half-finished stuff.
+      </p>
+      <p>
+        <a href="projects/">See what I'm working on</a> ·
+        <a href="build/">Read how I build things</a> ·
+        <a href="cv.html">Resume</a>
+      </p>
+    </div>
 
-<h2>Latest Projects</h2>
-<div class="projects"></div>
+    <figure class="photo">
+      <img src="images/me.jpg" alt="Alexa in a red beret, pretending to be very serious" width="3240" height="2160" />
+      <figcaption>Me, being very serious. <button class="star-find" data-star="home">★</button></figcaption>
+      <div class="doodle">
+        <figure class="illo" data-illo="home-doodle" data-hint="doodle" data-alt=""></figure>
+      </div>
+    </figure>
+  </section>
 
-<h2>GitHub Profile Stats</h2>
-<div id="profile-stats"></div>
+  <figure class="signal" id="signal" aria-label="Animated scatter plot: random points settle onto a fitted curve">
+    <svg viewBox="0 0 900 220" role="img"></svg>
+    <figcaption>
+      Fig. 1: what I do all day, roughly. Noise goes in, a pattern comes out, and the
+      points that don't fit get a closer look. <button type="button" id="refit">Shuffle and fit again</button>
+    </figcaption>
+  </figure>
 
-<script src="global.js" type="module"></script>
-<script src="index.js" type="module" defer></script>
+  <h2>What I do</h2>
+  <ul class="what">
+    <li>
+      <h3>Model</h3>
+      <p>Machine learning from the data up: cleaning, features, a baseline, then something smarter. Python, pandas, scikit-learn, PyTorch.</p>
+    </li>
+    <li>
+      <h3>Visualize</h3>
+      <p>Charts and interactive stories that make a result obvious. D3, matplotlib, and a lot of drawing by hand first.</p>
+    </li>
+    <li>
+      <h3>Research markets</h3>
+      <p>Quant finance questions like volatility, mispricing, and momentum, tested on real data. QuantConnect, R, SQL.</p>
+    </li>
+  </ul>
+
+  <h2>What I'm building</h2>
+  <div class="projects" id="featured"></div>
+  <p><a href="projects/">All projects</a></p>
+
+  <h2>Right now</h2>
+  <ul class="now">
+    <li><b>Building</b><span>A recommender for my own Japanese study, written from scratch</span></li>
+    <li><b>Researching</b><span>Volatility with GARCH on QuantConnect</span></li>
+    <li><b>Learning</b><span>Japanese</span></li>
+    <li><b>Drawing</b><span>In my sketchbook, slowly</span></li>
+  </ul>
+
+  <script src="global.js" type="module"></script>
+  <script src="index.js" type="module"></script>
 </body>
 </html>

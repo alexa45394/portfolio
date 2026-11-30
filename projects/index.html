@@ -3,25 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects</title>
+  <title>Projects · Alexa Maxon</title>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <h1 class="projects-title">Projects</h1>
+  <h1>Projects</h1>
+  <p class="lede">
+    The big ones are what I'm putting real time into. Most are still in progress, and I'd
+    rather show them honestly than wait until they're perfect. Smaller experiments, class
+    work, and research are further down.
+  </p>
+
+  <div class="tabs" role="tablist" aria-label="Project categories">
+    <button class="tab" role="tab" id="tab-data" aria-controls="panel-data" data-tab="data">Data science <span class="count"></span></button>
+    <button class="tab" role="tab" id="tab-art" aria-controls="panel-art" data-tab="art">Illustration &amp; interests <span class="count"></span></button>
+    <button class="tab" role="tab" id="tab-games" aria-controls="panel-games" data-tab="games">Puzzles &amp; games <span class="count"></span></button>
+  </div>
+
+  <section class="tab-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" data-panel="data">
+    <p>Passion projects where data science is the point. Each one starts with a question I actually want answered.</p>
+  </section>
+  <section class="tab-panel" role="tabpanel" id="panel-art" aria-labelledby="tab-art" data-panel="art" hidden>
+    <p>Drawings, and the other things I spend my time on. <button class="star-find" data-star="projects">★</button></p>
+  </section>
+  <section class="tab-panel" role="tabpanel" id="panel-games" aria-labelledby="tab-games" data-panel="games" hidden>
+    <p>Puzzles and games I've made, and whatever I had to build to make them work.</p>
+  </section>
+
+  <h2 class="projects-title">Small fry</h2>
+  <p class="muted">Experiments, research, and class projects. Click a year to filter.</p>
 
   <div class="chart-layout">
-    <svg id="projects-pie-plot" viewBox="-50 -50 100 100"></svg>
+    <svg id="projects-pie-plot" viewBox="-50 -50 100 100" aria-label="Small projects by year"></svg>
     <ul class="legend"></ul>
   </div>
 
-  <input
-    class="searchBar"
-    type="search"
-    aria-label="Search projects"
-    placeholder="🔍 Search projects..."
-  />
+  <input class="searchBar" type="search" aria-label="Search small projects" placeholder="Search small projects" />
 
-  <div class="projects"></div>
+  <ul class="fry-list"></ul>
 
   <script src="../global.js" type="module"></script>
   <script src="projects.js" type="module"></script>

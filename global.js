@@ -1,24 +1,27 @@
-console.log("IT'S ALIVE!");
+// Shared by every page: nav, theme picker, footer, illustration slots,
+// the hidden-star hunt, and a few helpers other scripts import.
 
 function $$(selector, context = document) {
   return Array.from(context.querySelectorAll(selector));
 }
 
-const BASE_PATH =
-  location.hostname === "localhost" || location.hostname === "127.0.0.1"
-    ? "/"
-    : "/portfolio/";
+// Works on the custom domain (alexamaxon.com → "/"), on the old
+// github.io/portfolio/ address, and on localhost.
+export const BASE_PATH = location.pathname.startsWith("/portfolio/")
+  ? "/portfolio/"
+  : "/";
 
 const pages = [
   { url: "", title: "Home" },
   { url: "projects/", title: "Projects" },
+  { url: "build/", title: "Walkthroughs" },
   { url: "cv.html", title: "Resume" },
   { url: "meta/", title: "Meta" },
   { url: "contact/", title: "Contact" },
-  { url: "https://github.com/alexa45394", title: "GitHub" },
 ];
 
-// nav
+// ---------- theme picker ----------
+
 document.body.insertAdjacentHTML(
   "afterbegin",
   `
@@ -33,24 +36,18 @@ document.body.insertAdjacentHTML(
   `
 );
 
-let nav = document.createElement("nav");
+// ---------- nav ----------
+
+const nav = document.createElement("nav");
 document.body.prepend(nav);
 
-for (let p of pages) {
-  let url = p.url;
-
-  if (!url.startsWith("http")) {
-    url = BASE_PATH + url;
-  }
-
-  let a = document.createElement("a");
-  a.href = url;
+for (const p of pages) {
+  const a = document.createElement("a");
+  a.href = p.url.startsWith("http") ? p.url : BASE_PATH + p.url;
   a.textContent = p.title;
 
-  a.classList.toggle(
-    "current",
-    a.host === location.host && a.pathname === location.pathname
-  );
+  const here = location.pathname.replace(/index\.html$/, "");
+  a.classList.toggle("current", a.host === location.host && a.pathname === here);
 
   if (a.host !== location.host) {
     a.target = "_blank";
@@ -60,76 +57,205 @@ for (let p of pages) {
   nav.append(a);
 }
 
-// theme
-let select = document.querySelector(".color-scheme select");
+// ---------- theme ----------
+
+const select = document.querySelector(".color-scheme select");
 
 function setColorScheme(colorScheme) {
   document.documentElement.style.setProperty("color-scheme", colorScheme);
   select.value = colorScheme;
 }
 
-if ("colorScheme" in localStorage) {
-  setColorScheme(localStorage.colorScheme);
-}
+try {
+  if ("colorScheme" in localStorage) setColorScheme(localStorage.colorScheme);
+} catch {}
 
-select.addEventListener("input", function (event) {
-  let colorScheme = event.target.value;
-  setColorScheme(colorScheme);
-  localStorage.colorScheme = colorScheme;
+select.addEventListener("input", (event) => {
+  setColorScheme(event.target.value);
+  try {
+    localStorage.colorScheme = event.target.value;
+  } catch {}
 });
 
-// better contact form from Lab 3
-let form = document.querySelector("form");
+// ---------- footer ----------
 
-form?.addEventListener("submit", function (event) {
+const STAR_TOTAL = 5;
+
+document.body.insertAdjacentHTML(
+  "beforeend",
+  `
+  <footer class="site-footer">
+    <div class="links">
+      <a href="mailto:almaxon@ucsd.edu">almaxon@ucsd.edu</a>
+      <a href="https://github.com/alexa45394" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="${BASE_PATH}cv.html">Resume</a>
+    </div>
+    <span class="star-count" title="There are little stars hidden around the site.">
+      ☆ <span id="star-count">0</span>/${STAR_TOTAL} stars found
+    </span>
+  </footer>
+`
+);
+
+// ---------- contact form (from lab 3) ----------
+
+const form = document.querySelector("form[action^='mailto']");
+
+form?.addEventListener("submit", (event) => {
   event.preventDefault();
-
-  let data = new FormData(form);
-  let params = [];
-
-  for (let [name, value] of data) {
+  const params = [];
+  for (const [name, value] of new FormData(form)) {
     params.push(`${name}=${encodeURIComponent(value)}`);
   }
-
-  let url = `${form.action}?${params.join("&")}`;
-  location.href = url;
+  location.href = `${form.action}?${params.join("&")}`;
 });
 
-//lab4 exports
+// ---------- hidden stars ----------
+// Put <button class="star-find" data-star="some-id">★</button> anywhere.
+
+function readStars() {
+  try {
+    return new Set(JSON.parse(localStorage.stars || "[]"));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveStars(set) {
+  try {
+    localStorage.stars = JSON.stringify([...set]);
+  } catch {}
+}
+
+let toastTimer;
+export function toast(message) {
+  let el = document.querySelector(".toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.className = "toast";
+    el.setAttribute("role", "status");
+    document.body.append(el);
+  }
+  el.textContent = message;
+  requestAnimationFrame(() => el.classList.add("is-shown"));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("is-shown"), 3200);
+}
+
+function setupStars() {
+  const found = readStars();
+  const counter = document.querySelector("#star-count");
+  const update = () => (counter.textContent = Math.min(found.size, STAR_TOTAL));
+  update();
+
+  for (const btn of $$(".star-find")) {
+    btn.setAttribute("aria-label", "A hidden star");
+    if (found.has(btn.dataset.star)) {
+      btn.hidden = true;
+      continue;
+    }
+    btn.addEventListener("click", () => {
+      found.add(btn.dataset.star);
+      saveStars(found);
+      btn.classList.add("is-found");
+      update();
+      toast(
+        found.size >= STAR_TOTAL
+          ? "You found all of them. Thanks for poking around!"
+          : `Found a star (${found.size}/${STAR_TOTAL})`
+      );
+    });
+  }
+}
+
+setupStars();
+
+// ---------- helpers ----------
 
 export async function fetchJSON(url) {
   try {
     const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error(`Failed to fetch JSON: ${response.statusText}`);
-    }
-
-    const data = await response.json();
-    return data;
+    if (!response.ok) throw new Error(`Failed to fetch JSON: ${response.statusText}`);
+    return await response.json();
   } catch (error) {
     console.error("Error fetching or parsing JSON data:", error);
     return [];
   }
 }
 
+export function escapeHTML(s = "") {
+  return String(s).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+  );
+}
+
+// Illustration slots. Drop a file in images/illustrations/ and list it in
+// lib/illustrations.json; until then a labelled placeholder shows.
+let illoManifest;
+async function getIllos() {
+  illoManifest ??= fetchJSON(BASE_PATH + "lib/illustrations.json").then((d) =>
+    Array.isArray(d) ? {} : d
+  );
+  return illoManifest;
+}
+
+export function illoHTML(name, hint = "", alt = "") {
+  return `<figure class="illo" data-illo="${escapeHTML(name)}" data-hint="${escapeHTML(
+    hint
+  )}" data-alt="${escapeHTML(alt)}"></figure>`;
+}
+
+export async function fillIllos(root = document) {
+  const manifest = await getIllos();
+  for (const fig of $$("figure.illo[data-illo]", root)) {
+    if (fig.dataset.filled) continue;
+    fig.dataset.filled = "1";
+    const file = manifest[fig.dataset.illo];
+    if (file) {
+      const img = new Image();
+      img.src = BASE_PATH + "images/illustrations/" + file;
+      img.alt = fig.dataset.alt || "";
+      img.loading = "lazy";
+      fig.append(img);
+    } else {
+      fig.innerHTML = `<div class="illo-placeholder"><b>Illustration</b>${escapeHTML(
+        fig.dataset.hint || fig.dataset.illo
+      )}</div>`;
+    }
+  }
+}
+
+fillIllos();
+
+export function statusHTML(status) {
+  const labels = {
+    idea: "Idea",
+    building: "In progress",
+    shipped: "Done",
+    paused: "Paused",
+  };
+  return `<span class="status status--${status}">${labels[status] ?? status}</span>`;
+}
+
+export function progressHTML(p) {
+  if (p == null) return "";
+  return `<span class="progress"><meter min="0" max="100" value="${p}"></meter>${p}%</span>`;
+}
+
+// Kept for the original lab pages.
 export function renderProjects(projects, containerElement, headingLevel = "h2") {
   if (!containerElement) return;
-
   containerElement.innerHTML = "";
-
-  for (let project of projects) {
+  for (const project of projects) {
     const article = document.createElement("article");
-
     article.innerHTML = `
-      <${headingLevel}>${project.title}</${headingLevel}>
-      <img src="${project.image}" alt="${project.title}">
+      <${headingLevel}>${escapeHTML(project.title)}</${headingLevel}>
       <div class="project-info">
-        <p>${project.description}</p>
-        <p class="project-year">${project.year}</p>
+        <p>${escapeHTML(project.description)}</p>
+        <p class="project-year">${escapeHTML(project.year)}</p>
       </div>
     `;
-
     containerElement.appendChild(article);
   }
 }

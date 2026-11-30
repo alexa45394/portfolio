@@ -3,25 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact</title>
+  <title>Contact · Alexa Maxon</title>
   <link rel="stylesheet" href="../style.css" />
-  <script type="module" src="../global.js"></script>
 </head>
 <body>
   <h1>Contact</h1>
+  <p class="lede">
+    Want to talk about data, markets, a project here, or drawing? Write to me at
+    <a href="mailto:almaxon@ucsd.edu">almaxon@ucsd.edu</a> or use the form.
+    <button class="star-find" data-star="contact">★</button>
+  </p>
 
   <form action="mailto:almaxon@ucsd.edu">
     <label>
-      Subject:
+      Subject
       <input name="subject" value="Hello!" />
     </label>
 
     <label>
-      Message:
-      <textarea name="body">Hi Alexandra,</textarea>
+      Message
+      <textarea name="body">Hi Alexa,</textarea>
     </label>
 
     <button type="submit">Send</button>
   </form>
+
+  <script src="../global.js" type="module"></script>
 </body>
 </html>

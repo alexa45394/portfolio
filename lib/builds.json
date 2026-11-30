@@ -1,0 +1,85 @@
+[
+  {
+    "id": "language-recommender",
+    "title": "Building a recommender for my Japanese study",
+    "project": "language-recommender",
+    "status": "building",
+    "intro": "I'm writing this as I build it, so it fills in as I go. The goal is to show you the actual steps, including the parts that don't work the first time.",
+    "facts": {
+      "Started": "2026",
+      "Skills": "Data collection, probability, recommender systems, Python",
+      "Status": "In progress, steps 1 to 3 planned in detail"
+    },
+    "steps": [
+      {
+        "title": "Start with the real problem",
+        "body": [
+          "Flashcard apps show me cards on a fixed schedule. Some days that's way too easy, other days I'm drowning in words I never really learned.",
+          "So the question is: given everything I've reviewed so far, what's the single most useful thing to study next?"
+        ],
+        "panel": { "type": "illo", "name": "walk-language-recommender-1", "hint": "sketch of the problem: a pile of flashcards", "caption": "Placeholder for a drawing of the problem." }
+      },
+      {
+        "title": "Collect my own data",
+        "body": [
+          "Before any model, I need data. Every review gets logged: which card, when, whether I got it right, and how long I took.",
+          "This is the boring step, and it's the one that decides whether anything after it works."
+        ],
+        "panel": {
+          "type": "code",
+          "title": "reviews table",
+          "code": "CREATE TABLE reviews (\n  card_id     TEXT,\n  reviewed_at TIMESTAMP,\n  correct     BOOLEAN,\n  seconds     REAL,\n  days_since_last REAL\n);",
+          "caption": "One row per review. days_since_last is the feature that matters most."
+        }
+      },
+      {
+        "title": "Model how I forget",
+        "body": [
+          "Memory fades roughly exponentially, and every successful review makes it fade slower. I'll fit that per card from my own history instead of using a one-size-fits-all schedule.",
+          "The chart is the shape of the idea, not my results yet."
+        ],
+        "panel": {
+          "type": "chart",
+          "title": "recall probability over time (illustrative)",
+          "xLabel": "days since review",
+          "yLabel": "P(recall)",
+          "series": [
+            { "label": "after 1 review", "fn": "exp", "halfLife": 2 },
+            { "label": "after 4 reviews", "fn": "exp", "halfLife": 9, "alt": true }
+          ],
+          "caption": "Illustrative curves. Real ones come from the review log."
+        }
+      },
+      {
+        "title": "Pick the next card",
+        "body": [
+          "With a recall estimate for every card, the recommender ranks them by how much a review right now would help, not just which one is most overdue.",
+          "This is the part I want to write myself, without a library."
+        ],
+        "panel": {
+          "type": "code",
+          "title": "ranker (sketch)",
+          "code": "def next_card(cards, now):\n    def gain(c):\n        p = recall_prob(c, now)\n        # most useful: about to be forgotten,\n        # but not already gone\n        return p * (1 - p) * c.importance\n    return max(cards, key=gain)",
+          "caption": "First version. It'll change once I can test it against real data."
+        }
+      },
+      {
+        "title": "What's next",
+        "body": [
+          "Once there's enough data I'll compare this against a normal spaced-repetition schedule and write up what actually happened."
+        ],
+        "panel": {
+          "type": "checklist",
+          "title": "progress",
+          "items": [
+            { "text": "Define the problem", "done": true },
+            { "text": "Log reviews", "done": false },
+            { "text": "Fit the forgetting model", "done": false },
+            { "text": "Build the ranker", "done": false },
+            { "text": "Compare against a fixed schedule", "done": false }
+          ]
+        }
+      }
+    ]
+  }
+]
