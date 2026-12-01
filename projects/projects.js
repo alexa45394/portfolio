@@ -2,40 +2,37 @@ import {
   fetchJSON,
   fillIllos,
   illoHTML,
-  statusHTML,
-  progressHTML,
+  statusText,
   escapeHTML,
-  BASE_PATH,
+  pageURL,
+  manifest,
+  visible,
+  ROOT,
+  DRAFT,
 } from "../global.js";
 import * as d3 from "https://cdn.jsdelivr.net/npm/d3@7.9.0/+esm";
 
-const projects = await fetchJSON("../lib/projects.json");
-const big = projects.filter((p) => p.tier === "big");
-const small = projects.filter((p) => p.tier !== "big");
+const all = visible(await fetchJSON(ROOT + "lib/projects.json"));
+const big = all.filter((p) => p.tier === "big");
+const small = all.filter((p) => p.tier !== "big");
+const art = await manifest();
 
-// ---------- big fry, in tabs ----------
+// ---------- big projects, in tabs ----------
+
+const intros = {
+  data: "Passion projects where data science is the point.",
+  art: "Drawings, and the other things I spend my time on.",
+  games: "Puzzles and games I've made, and whatever I had to build to make them work.",
+};
 
 function linksHTML(p) {
   const l = p.links || {};
   const out = [];
-  if (l.demo) out.push(`<a href="${escapeHTML(l.demo)}" target="_blank" rel="noopener">Live demo</a>`);
-  if (l.walkthrough) out.push(`<a href="${BASE_PATH}build/?b=${encodeURIComponent(l.walkthrough)}">How I built it</a>`);
+  if (p.embed) out.push(`<button type="button" class="text-button embed-load" data-src="${escapeHTML(p.embed)}">Play it here</button>`);
+  if (l.demo) out.push(`<a href="${escapeHTML(l.demo)}" target="_blank" rel="noopener">Live version</a>`);
+  if (l.walkthrough) out.push(`<a href="${pageURL("build/")}?b=${encodeURIComponent(l.walkthrough)}">How I built it</a>`);
   if (l.repo) out.push(`<a href="${escapeHTML(l.repo)}" target="_blank" rel="noopener">Code</a>`);
-  if (!out.length) out.push(`<span class="soon">Links coming once there's something to show</span>`);
-  return out.join("");
-}
-
-function visualHTML(p) {
-  if (!p.embed) return illoHTML(p.illustration, p.title);
-  // Embedded projects load on click so the page stays light.
-  return `
-    <div class="embed">
-      <div class="embed-frame" data-src="${escapeHTML(p.embed)}">${illoHTML(p.illustration, p.title)}</div>
-      <div class="embed-caption">
-        <span>Live: ${escapeHTML(p.title)}</span>
-        <button type="button" class="embed-load">Load it here</button>
-      </div>
-    </div>`;
+  return out.length ? `<div class="links">${out.join("")}</div>` : "";
 }
 
 function bigHTML(p) {
@@ -46,25 +43,33 @@ function bigHTML(p) {
   if (p.learning) rows.push(`<dt>Learning</dt><dd>${escapeHTML(p.learning)}</dd>`);
   if (p.stack?.length) rows.push(`<dt>Tools</dt><dd>${p.stack.map(escapeHTML).join(", ")}</dd>`);
 
+  const hasArt = Boolean(art[p.illustration]) || DRAFT;
   return `
-    <article class="big" id="${p.id}">
+    <article class="big${hasArt ? " has-visual" : ""}" id="${p.id}">
       <div>
-        <div class="meta-line">${statusHTML(p.status)}${progressHTML(p.progress)}<span class="year">${escapeHTML(p.year)}</span></div>
+        <p class="meta">${escapeHTML(p.year)} · ${statusText(p.status)}</p>
         <h3>${escapeHTML(p.title)}</h3>
         <p>${escapeHTML(p.description)}</p>
         ${rows.length ? `<dl>${rows.join("")}</dl>` : ""}
-        <div class="links">${linksHTML(p)}</div>
+        ${linksHTML(p)}
+        ${p.draft ? `<p class="draft-note">Draft: hidden on the live site until it's filled in</p>` : ""}
       </div>
-      <div class="big-visual">${visualHTML(p)}</div>
+      ${hasArt ? `<div class="big-visual">${illoHTML(p.illustration, "art for " + p.title)}</div>` : ""}
     </article>`;
 }
 
 const tabs = [...document.querySelectorAll(".tab")];
 
 for (const panel of document.querySelectorAll("[data-panel]")) {
-  const list = big.filter((p) => p.tab === panel.dataset.panel);
-  panel.insertAdjacentHTML("beforeend", list.map(bigHTML).join(""));
-  document.querySelector(`[data-tab="${panel.dataset.panel}"] .count`).textContent = list.length;
+  const name = panel.dataset.panel;
+  const list = big.filter((p) => p.tab === name);
+  if (!list.length) {
+    // nothing real to show yet: no tab at all on the live site
+    document.querySelector(`[data-tab="${name}"]`).remove();
+    panel.remove();
+    continue;
+  }
+  panel.innerHTML = `<p class="intro">${intros[name]}</p>` + list.map(bigHTML).join("");
 }
 
 fillIllos();
@@ -72,13 +77,15 @@ fillIllos();
 document.addEventListener("click", (e) => {
   const btn = e.target.closest(".embed-load");
   if (!btn) return;
-  const frame = btn.closest(".embed").querySelector(".embed-frame");
-  frame.innerHTML = `<iframe src="${frame.dataset.src}" loading="lazy" allowfullscreen title="Embedded project"></iframe>`;
+  const holder = btn.closest(".big").querySelector(".big-visual") || btn.closest(".big");
+  holder.innerHTML = `<div class="embed-frame"><iframe src="${btn.dataset.src}" loading="lazy" allowfullscreen title="Embedded project"></iframe></div>`;
   btn.remove();
 });
 
+const liveTabs = tabs.filter((t) => t.isConnected);
+
 function selectTab(name, { focus = false, push = false } = {}) {
-  for (const t of tabs) {
+  for (const t of liveTabs) {
     const on = t.dataset.tab === name;
     t.setAttribute("aria-selected", on);
     t.tabIndex = on ? 0 : -1;
@@ -88,22 +95,23 @@ function selectTab(name, { focus = false, push = false } = {}) {
   if (push) history.replaceState(null, "", `#${name}`);
 }
 
-tabs.forEach((t, i) => {
+liveTabs.forEach((t, i) => {
   t.addEventListener("click", () => selectTab(t.dataset.tab, { push: true }));
   t.addEventListener("keydown", (e) => {
-    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-    if (!dir) return;
-    const next = tabs[(i + dir + tabs.length) % tabs.length];
-    selectTab(next.dataset.tab, { focus: true, push: true });
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!d) return;
+    selectTab(liveTabs[(i + d + liveTabs.length) % liveTabs.length].dataset.tab, { focus: true, push: true });
   });
 });
 
-// #data / #art / #games picks a tab; #<project-id> opens its tab and scrolls to it.
+if (liveTabs.length < 2) document.querySelector(".tabs").hidden = true;
+
+// #data / #art / #games picks a tab; #<project-id> opens its tab and scrolls to it
 function fromHash() {
   const id = decodeURIComponent(location.hash.slice(1));
-  if (tabs.some((t) => t.dataset.tab === id)) return selectTab(id);
+  if (liveTabs.some((t) => t.dataset.tab === id)) return selectTab(id);
   const p = big.find((x) => x.id === id);
-  selectTab(p ? p.tab : "data");
+  selectTab(p ? p.tab : liveTabs[0]?.dataset.tab);
   if (p) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());
 }
 fromHash();
@@ -114,9 +122,12 @@ addEventListener("hashchange", fromHash);
 const title = document.querySelector(".projects-title");
 const list = document.querySelector(".fry-list");
 const search = document.querySelector(".searchBar");
-
 let query = "";
 let selectedYear = null;
+
+const years = [...new Set(small.map((p) => p.year))].sort().reverse();
+const shades = ["#14213d", "#3d4b6b", "#6b7690", "#9ba3b6", "#c5cad6"];
+const colors = d3.scaleOrdinal().domain(years).range(shades);
 
 function searchFiltered() {
   const q = query.toLowerCase();
@@ -128,13 +139,10 @@ function renderPie(items) {
     .rollups(items, (v) => v.length, (d) => d.year)
     .sort((a, b) => d3.descending(a[0], b[0]))
     .map(([label, value]) => ({ label, value }));
-
   if (selectedYear && !data.some((d) => d.label === selectedYear)) selectedYear = null;
 
   const arc = d3.arc().innerRadius(0).outerRadius(50);
   const pie = d3.pie().value((d) => d.value).sort(null);
-  const colors = d3.scaleOrdinal(d3.schemeTableau10).domain(small.map((p) => p.year).sort().reverse());
-
   const svg = d3.select("#projects-pie-plot");
   const legend = d3.select(".legend");
   svg.selectAll("path").remove();
@@ -176,7 +184,8 @@ function renderList(items) {
         <div>
           <h3>${p.links?.repo ? `<a href="${escapeHTML(p.links.repo)}" target="_blank" rel="noopener">${escapeHTML(p.title)}</a>` : escapeHTML(p.title)}</h3>
           <p>${escapeHTML(p.description)}</p>
-          <div class="meta-line">${statusHTML(p.status)}<span>${escapeHTML(p.kind || "")}</span></div>
+          <p class="meta">${escapeHTML(p.kind || "")} · ${statusText(p.status)}</p>
+          ${p.draft ? `<p class="draft-note">Draft: hidden on the live site until it's filled in</p>` : ""}
         </div>
       </li>`
         )
@@ -187,9 +196,9 @@ function renderList(items) {
 function apply() {
   const filtered = searchFiltered();
   renderPie(filtered);
-  const visible = selectedYear ? filtered.filter((p) => p.year === selectedYear) : filtered;
-  renderList(visible);
-  title.textContent = `Small fry (${visible.length})`;
+  const shown = selectedYear ? filtered.filter((p) => p.year === selectedYear) : filtered;
+  renderList(shown);
+  title.textContent = `Small fry (${shown.length})`;
 }
 
 search.addEventListener("input", (e) => {

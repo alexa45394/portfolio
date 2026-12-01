@@ -4,76 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alexa Maxon</title>
-  <meta name="description" content="Alexa Maxon: data science student at UC San Diego. Machine learning, data visualization, quantitative finance, and drawing." />
+  <meta name="description" content="Alexa Maxon: data science, illustration, and puzzles. UC San Diego." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Petit+Formal+Script&display=swap" />
+  <script>
+    // Play the intro once per visit, never for reduced motion.
+    try {
+      if (!sessionStorage.introSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro-play");
+      } else {
+        document.documentElement.classList.add("intro-done");
+      }
+      if (sessionStorage.inkArrive) {
+        document.documentElement.classList.add("ink-arrive");
+        sessionStorage.removeItem("inkArrive");
+      }
+    } catch (e) {
+      document.documentElement.classList.add("intro-done");
+    }
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
-  <section class="intro">
-    <div>
-      <h1>Alexa Maxon</h1>
-      <p class="lede">
-        I'm a data science student at UC San Diego. I like taking a messy question,
-        finding the data that answers it, and making the answer something you can see.
-      </p>
-      <p>
-        Most of what I build sits where machine learning, data visualization, and
-        markets overlap. Outside of that I draw, study Japanese, and make puzzles and games.
-        This site is where all of it lives, including the half-finished stuff.
-      </p>
-      <p>
-        <a href="projects/">See what I'm working on</a> ·
-        <a href="build/">Read how I build things</a> ·
-        <a href="cv.html">Resume</a>
-      </p>
-    </div>
+<body class="landing">
+  <main>
+    <h1 class="name" id="name">Alexa Maxon</h1>
+    <p class="tagline">data science, illustration &amp; puzzles</p>
 
-    <figure class="photo">
-      <img src="images/me.jpg" alt="Alexa in a red beret, pretending to be very serious" width="3240" height="2160" />
-      <figcaption>Me, being very serious. <button class="star-find" data-star="home">★</button></figcaption>
-      <div class="doodle">
-        <figure class="illo" data-illo="home-doodle" data-hint="doodle" data-alt=""></figure>
-      </div>
-    </figure>
-  </section>
+    <nav class="game-menu" aria-label="Menu" data-brush>
+      <ol id="menu"></ol>
+    </nav>
 
-  <figure class="signal" id="signal" aria-label="Animated scatter plot: random points settle onto a fitted curve">
-    <svg viewBox="0 0 900 220" role="img"></svg>
-    <figcaption>
-      Fig. 1: what I do all day, roughly. Noise goes in, a pattern comes out, and the
-      points that don't fit get a closer look. <button type="button" id="refit">Shuffle and fit again</button>
-    </figcaption>
-  </figure>
+    <figure class="illo doodle" data-illo="doodle" data-hint="your doodle"></figure>
+    <p class="hint" id="hint">Click anywhere on the paper.</p>
+  </main>
 
-  <h2>What I do</h2>
-  <ul class="what">
-    <li>
-      <h3>Model</h3>
-      <p>Machine learning from the data up: cleaning, features, a baseline, then something smarter. Python, pandas, scikit-learn, PyTorch.</p>
-    </li>
-    <li>
-      <h3>Visualize</h3>
-      <p>Charts and interactive stories that make a result obvious. D3, matplotlib, and a lot of drawing by hand first.</p>
-    </li>
-    <li>
-      <h3>Research markets</h3>
-      <p>Quant finance questions like volatility, mispricing, and momentum, tested on real data. QuantConnect, R, SQL.</p>
-    </li>
-  </ul>
-
-  <h2>What I'm building</h2>
-  <div class="projects" id="featured"></div>
-  <p><a href="projects/">All projects</a></p>
-
-  <h2>Right now</h2>
-  <ul class="now">
-    <li><b>Building</b><span>A recommender for my own Japanese study, written from scratch</span></li>
-    <li><b>Researching</b><span>Volatility with GARCH on QuantConnect</span></li>
-    <li><b>Learning</b><span>Japanese</span></li>
-    <li><b>Drawing</b><span>In my sketchbook, slowly</span></li>
-  </ul>
+  <button class="skip" type="button" id="skip">Skip</button>
 
   <script src="global.js" type="module"></script>
-  <script src="index.js" type="module"></script>
+  <script src="landing.js" type="module"></script>
 </body>
 </html>

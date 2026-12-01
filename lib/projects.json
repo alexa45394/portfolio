@@ -6,7 +6,6 @@
     "tab": "data",
     "featured": true,
     "status": "building",
-    "progress": 20,
     "year": "2026",
     "description": "A data visualization of every Markets Break finance episode: who made the call, who was right, and what the market actually did next.",
     "question": "Across every episode, whose calls actually held up, and does confidence have anything to do with being right?",
@@ -15,9 +14,17 @@
       "Price data pulled for each pick's horizon",
       "Interactive scoreboard and timeline"
     ],
-    "stack": ["Python", "pandas", "D3"],
+    "stack": [
+      "Python",
+      "pandas",
+      "D3"
+    ],
     "learning": "Scraping and cleaning messy, real-world data into something you can trust.",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
     "illustration": "markets-break"
   },
@@ -28,7 +35,6 @@
     "tab": "data",
     "featured": true,
     "status": "building",
-    "progress": 15,
     "year": "2026",
     "description": "A recommender system I'm building from scratch (no library doing the hard part) that decides which word or grammar point I should study next.",
     "question": "Can a model trained on my own review history pick better next cards than a fixed spaced-repetition schedule?",
@@ -37,9 +43,17 @@
       "A recall model that predicts what I'm about to forget",
       "A ranker that picks the most useful next card"
     ],
-    "stack": ["Python", "NumPy", "SQLite"],
+    "stack": [
+      "Python",
+      "NumPy",
+      "SQLite"
+    ],
     "learning": "Writing the recommender math myself instead of calling a library.",
-    "links": { "repo": "", "demo": "", "walkthrough": "language-recommender" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": "language-recommender"
+    },
     "embed": "",
     "illustration": "language-recommender"
   },
@@ -50,7 +64,6 @@
     "tab": "data",
     "featured": true,
     "status": "building",
-    "progress": 10,
     "year": "2026",
     "description": "A calendar and planning app that collects how long things really take and when I actually get them done, then trains on that data to plan better days.",
     "question": "If the app watches how I really work, can it predict how long a task will take and when I'll actually do it?",
@@ -59,9 +72,17 @@
       "A model for task duration and best time of day",
       "Suggestions that improve as data comes in"
     ],
-    "stack": ["Python", "JavaScript", "scikit-learn"],
+    "stack": [
+      "Python",
+      "JavaScript",
+      "scikit-learn"
+    ],
     "learning": "Designing data collection up front so the model has something good to learn from.",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
     "illustration": "scheduler"
   },
@@ -71,7 +92,6 @@
     "tier": "big",
     "tab": "data",
     "status": "idea",
-    "progress": 5,
     "year": "2026",
     "description": "Search for reference images using an image: drop in a rough sketch or photo and get back poses, lighting, and compositions that match.",
     "question": "Can image embeddings find the reference an artist actually needs, from a sketch instead of keywords?",
@@ -80,9 +100,17 @@
       "Nearest-neighbour search over a reference library",
       "A simple drop-an-image search page"
     ],
-    "stack": ["Python", "PyTorch", "CLIP"],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "CLIP"
+    ],
     "learning": "Embeddings and vector search, for a problem I have every time I draw.",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
     "illustration": "art-reference-search"
   },
@@ -92,7 +120,6 @@
     "tier": "big",
     "tab": "data",
     "status": "building",
-    "progress": 30,
     "year": "2025",
     "description": "A retrieval-augmented generation system that summarizes finance news and major market events from multiple sources, with a dashboard to explore them.",
     "question": "Can I get grounded, cited summaries of what moved the market today, and see them next to the numbers?",
@@ -101,29 +128,40 @@
       "Retrieval + summarization with sources",
       "Dashboard linking stories to price moves"
     ],
-    "stack": ["Python", "LLMs", "vector search"],
+    "stack": [
+      "Python",
+      "LLMs",
+      "vector search"
+    ],
     "learning": "Evaluating retrieval quality, not just whether the output sounds right.",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
     "illustration": "finance-rag"
   },
-
   {
     "id": "illustration-gallery",
     "title": "Sketchbook",
     "tier": "big",
     "tab": "art",
     "status": "building",
-    "progress": null,
     "year": "2026",
-    "description": "Placeholder: a selection of my illustrations. Add pieces to lib/illustrations.json and describe them here.",
+    "description": "A selection of my illustrations, mostly ink.",
     "question": "",
     "building": [],
     "stack": [],
     "learning": "",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
-    "illustration": "sketchbook"
+    "illustration": "sketchbook",
+    "draft": true
   },
   {
     "id": "interests",
@@ -131,34 +169,41 @@
     "tier": "big",
     "tab": "art",
     "status": "building",
-    "progress": null,
     "year": "2026",
-    "description": "Placeholder: Japanese, drawing, and whatever else you want people to know about you.",
+    "description": "Japanese, drawing, and the other things I spend my time on.",
     "question": "",
     "building": [],
     "stack": [],
     "learning": "",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
-    "illustration": "interests"
+    "illustration": "interests",
+    "draft": true
   },
-
   {
     "id": "puzzle-1",
     "title": "Puzzle (title TBD)",
     "tier": "big",
     "tab": "games",
     "status": "idea",
-    "progress": null,
     "year": "2026",
-    "description": "Placeholder: a puzzle I made, and what I built alongside it.",
+    "description": "A puzzle I made, and what I built alongside it.",
     "question": "",
     "building": [],
     "stack": [],
     "learning": "",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
-    "illustration": "puzzle-1"
+    "illustration": "puzzle-1",
+    "draft": true
   },
   {
     "id": "game-1",
@@ -166,18 +211,21 @@
     "tier": "big",
     "tab": "games",
     "status": "idea",
-    "progress": null,
     "year": "2026",
-    "description": "Placeholder: a game I made. Set \"embed\" to its URL to make it playable right here.",
+    "description": "A game I made. Set \"embed\" to its URL to make it playable here.",
     "question": "",
     "building": [],
     "stack": [],
     "learning": "",
-    "links": { "repo": "", "demo": "", "walkthrough": "" },
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
     "embed": "",
-    "illustration": "game-1"
+    "illustration": "game-1",
+    "draft": true
   },
-
   {
     "id": "lol-prediction",
     "title": "League of Legends win prediction",
@@ -186,7 +234,9 @@
     "status": "building",
     "year": "2026",
     "description": "Classifying match outcomes from gameplay and performance features.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "garch",
@@ -196,7 +246,9 @@
     "status": "building",
     "year": "2026",
     "description": "Modeling volatility with GARCH and testing it in QuantConnect.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "research-recreation",
@@ -205,8 +257,11 @@
     "kind": "Research",
     "status": "idea",
     "year": "2026",
-    "description": "Placeholder: which paper, and how close I got to its results.",
-    "links": { "repo": "" }
+    "description": "Which paper, and how close I got to its results.",
+    "links": {
+      "repo": ""
+    },
+    "draft": true
   },
   {
     "id": "lab-work",
@@ -215,8 +270,11 @@
     "kind": "Research",
     "status": "idea",
     "year": "2026",
-    "description": "Placeholder: the lab(s) I'm working in and what I'm doing there.",
-    "links": { "repo": "" }
+    "description": "The lab I work in, and what I do there.",
+    "links": {
+      "repo": ""
+    },
+    "draft": true
   },
   {
     "id": "black-scholes",
@@ -226,7 +284,9 @@
     "status": "building",
     "year": "2026",
     "description": "Investigating where Black-Scholes pricing errors widen and how mispricing patterns can be studied quantitatively.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "lpl-hackathon",
@@ -236,7 +296,9 @@
     "status": "shipped",
     "year": "2026",
     "description": "Automated checks of employee-related financial news against compliance policy.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "math-olympiad",
@@ -246,7 +308,9 @@
     "status": "building",
     "year": "2026",
     "description": "Exploring how AI systems approach Olympiad-style math problems.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "momentum",
@@ -256,7 +320,9 @@
     "status": "shipped",
     "year": "2025",
     "description": "Group research on momentum effects and how they might be applied in a trading setting.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "commodities",
@@ -266,7 +332,9 @@
     "status": "shipped",
     "year": "2025",
     "description": "Time-series forecasting on commodity market data with feature-based models.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "alzheimers",
@@ -276,7 +344,9 @@
     "status": "shipped",
     "year": "2024",
     "description": "Predicting Alzheimer's-related outcomes from cleaned and merged clinical datasets.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   },
   {
     "id": "tweets",
@@ -286,6 +356,8 @@
     "status": "shipped",
     "year": "2022",
     "description": "NLP analysis of sentiment patterns in political tweets.",
-    "links": { "repo": "" }
+    "links": {
+      "repo": ""
+    }
   }
 ]

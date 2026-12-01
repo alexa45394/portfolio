@@ -7,8 +7,7 @@
     "intro": "I'm writing this as I build it, so it fills in as I go. The goal is to show you the actual steps, including the parts that don't work the first time.",
     "facts": {
       "Started": "2026",
-      "Skills": "Data collection, probability, recommender systems, Python",
-      "Status": "In progress, steps 1 to 3 planned in detail"
+      "Skills": "Data collection, probability, recommender systems, Python"
     },
     "steps": [
       {
@@ -17,7 +16,11 @@
           "Flashcard apps show me cards on a fixed schedule. Some days that's way too easy, other days I'm drowning in words I never really learned.",
           "So the question is: given everything I've reviewed so far, what's the single most useful thing to study next?"
         ],
-        "panel": { "type": "illo", "name": "walk-language-recommender-1", "hint": "sketch of the problem: a pile of flashcards", "caption": "Placeholder for a drawing of the problem." }
+        "panel": {
+          "type": "illo",
+          "name": "walk-language-recommender-1",
+          "hint": "sketch of the problem: a pile of flashcards"
+        }
       },
       {
         "title": "Collect my own data",
@@ -44,8 +47,17 @@
           "xLabel": "days since review",
           "yLabel": "P(recall)",
           "series": [
-            { "label": "after 1 review", "fn": "exp", "halfLife": 2 },
-            { "label": "after 4 reviews", "fn": "exp", "halfLife": 9, "alt": true }
+            {
+              "label": "after 1 review",
+              "fn": "exp",
+              "halfLife": 2
+            },
+            {
+              "label": "after 4 reviews",
+              "fn": "exp",
+              "halfLife": 9,
+              "alt": true
+            }
           ],
           "caption": "Illustrative curves. Real ones come from the review log."
         }
@@ -72,11 +84,26 @@
           "type": "checklist",
           "title": "progress",
           "items": [
-            { "text": "Define the problem", "done": true },
-            { "text": "Log reviews", "done": false },
-            { "text": "Fit the forgetting model", "done": false },
-            { "text": "Build the ranker", "done": false },
-            { "text": "Compare against a fixed schedule", "done": false }
+            {
+              "text": "Define the problem",
+              "done": true
+            },
+            {
+              "text": "Log reviews",
+              "done": false
+            },
+            {
+              "text": "Fit the forgetting model",
+              "done": false
+            },
+            {
+              "text": "Build the ranker",
+              "done": false
+            },
+            {
+              "text": "Compare against a fixed schedule",
+              "done": false
+            }
           ]
         }
       }

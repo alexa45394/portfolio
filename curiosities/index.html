@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curiosities · Alexa Maxon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Petit+Formal+Script&display=swap" />
+  <script>try{if(sessionStorage.inkArrive){document.documentElement.classList.add("ink-arrive");sessionStorage.removeItem("inkArrive")}}catch(e){}</script>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <main>
+    <p class="kicker">Curiosities</p>
+    <h1>Odds &amp; ends</h1>
+    <p class="lede">Small experiments, notes on how things were made, and a detective.</p>
+
+    <h2>The Deduction</h2>
+    <p class="muted">
+      A small model that guesses who you are from how you've used this site. It runs in your
+      browser and stores nothing about you.
+    </p>
+    <section class="deduction" id="deduction" aria-live="polite"></section>
+
+    <h2>Elsewhere in here</h2>
+    <ul class="plain-list" id="elsewhere"></ul>
+  </main>
+
+  <script src="../global.js" type="module"></script>
+  <script src="curiosities.js" type="module"></script>
+</body>
+</html>

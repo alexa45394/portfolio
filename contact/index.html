@@ -3,30 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact · Alexa Maxon</title>
+  <title>Correspondence · Alexa Maxon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Petit+Formal+Script&display=swap" />
+  <script>try{if(sessionStorage.inkArrive){document.documentElement.classList.add("ink-arrive");sessionStorage.removeItem("inkArrive")}}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <h1>Contact</h1>
-  <p class="lede">
-    Want to talk about data, markets, a project here, or drawing? Write to me at
-    <a href="mailto:almaxon@ucsd.edu">almaxon@ucsd.edu</a> or use the form.
-    <button class="star-find" data-star="contact">★</button>
-  </p>
+  <main>
+    <p class="kicker">Correspondence</p>
+    <h1>Write to me</h1>
+    <p class="lede">
+      About data, markets, a project here, or drawing. My address is
+      <a href="mailto:almaxon@ucsd.edu">almaxon@ucsd.edu</a>, or use the form, which opens your email app.
+    </p>
 
-  <form action="mailto:almaxon@ucsd.edu">
-    <label>
-      Subject
-      <input name="subject" value="Hello!" />
-    </label>
-
-    <label>
-      Message
-      <textarea name="body">Hi Alexa,</textarea>
-    </label>
-
-    <button type="submit">Send</button>
-  </form>
+    <form action="mailto:almaxon@ucsd.edu">
+      <label>
+        Subject
+        <input name="subject" value="Hello" />
+      </label>
+      <label>
+        Letter
+        <textarea name="body">Dear Alexa,</textarea>
+      </label>
+      <button type="submit">Send</button>
+    </form>
+  </main>
 
   <script src="../global.js" type="module"></script>
 </body>

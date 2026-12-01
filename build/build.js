@@ -1,6 +1,6 @@
-import { fetchJSON, fillIllos, illoHTML, escapeHTML, statusHTML, BASE_PATH } from "../global.js";
+import { fetchJSON, fillIllos, illoHTML, escapeHTML, statusText, pageURL, ROOT } from "../global.js";
 
-const builds = await fetchJSON("../lib/builds.json");
+const builds = await fetchJSON(ROOT + "lib/builds.json");
 const wanted = new URLSearchParams(location.search).get("b");
 const build = builds.find((b) => b.id === wanted) || builds[0];
 
@@ -22,7 +22,7 @@ document.querySelector("#build-facts").innerHTML =
   Object.entries(build.facts || {})
     .map(([k, v]) => `<dt>${escapeHTML(k)}</dt><dd>${escapeHTML(v)}</dd>`)
     .join("") +
-  `<dt>Project</dt><dd><a href="${BASE_PATH}projects/#${build.project}">See the project</a> ${statusHTML(build.status)}</dd>`;
+  `<dt>Project</dt><dd><a href="${pageURL("projects/")}#${build.project}">See the project</a>, ${statusText(build.status)}</dd>`;
 
 // ---------- panels ----------
 
