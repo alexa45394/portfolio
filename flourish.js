@@ -121,9 +121,10 @@ function launch({ y = null, size = null, delay = 0, dir = null } = {}) {
     e.stopPropagation();
     if (c.startled) return;
     c.startled = true;
-    document.dispatchEvent(new CustomEvent("cranes:scatter"));
-    c.speed *= 2.2;
-    el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.3s"));
+    c.vy = -60;
+    c.spin = (Math.random() < 0.5 ? -1 : 1) * (120 + Math.random() * 120);
+    el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.18s"));
+    document.dispatchEvent(new CustomEvent("cranes:caught"));
   });
   wake();
 }
@@ -142,11 +143,16 @@ function fly(now) {
   for (const c of flying) {
     if (now < c.born) continue;
     const t = (now - c.born) / 1000;
-    c.x += c.dir * c.speed * dt;
-    if (c.startled) c.climb += 70 * dt;
+    // a caught crane tumbles out of the sky
+    if (c.startled) {
+      c.vy += 1400 * dt;
+      c.climb -= c.vy * dt;
+      c.rot = (c.rot || 0) + c.spin * dt;
+      c.x += c.dir * c.speed * 0.4 * dt;
+    } else c.x += c.dir * c.speed * dt;
     const y = c.y0 + Math.sin(t * 3 + c.phase) * c.amp - c.climb;
-    c.el.style.transform = `translate(${c.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    if (c.x > innerWidth + 40 || c.x < -c.w - 40 || y < -80) {
+    c.el.style.transform = `translate(${c.x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(c.rot || 0).toFixed(1)}deg)`;
+    if (c.x > innerWidth + 40 || c.x < -c.w - 40 || y > innerHeight + 80) {
       c.el.remove();
       flying.delete(c);
     }
@@ -154,15 +160,6 @@ function fly(now) {
   if (flying.size) requestAnimationFrame(fly);
   else running = false;
 }
-
-document.addEventListener("cranes:scatter", () => {
-  for (const c of flying) {
-    if (c.startled) continue;
-    c.startled = true;
-    c.speed *= 2.2;
-    c.el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.3s"));
-  }
-});
 
 export function startCranes({ first = 1200, crane } = {}) {
   if (reduce) return;
