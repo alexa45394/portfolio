@@ -41,7 +41,7 @@ function wing(cls, begin, shape, id) {
     <g fill="url(#${id}-w)">
       ${shape}
       <animateTransform attributeName="transform" type="scale" values="1 1;1 -0.4;1 1" keyTimes="0;0.5;1"
-        calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.2s" begin="${begin}" repeatCount="indefinite"/>
+        calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="0.55s" begin="${begin}" repeatCount="indefinite"/>
     </g>
   </g>`;
 }
@@ -94,7 +94,7 @@ function launch({ y = null, size = null, delay = 0 } = {}) {
   if (flying.size >= 3) return;
   const W = innerWidth, H = innerHeight;
   const leftToRight = Math.random() < 0.65;
-  const w = size ?? Math.round(W < 640 ? 90 + Math.random() * 24 : 140 + Math.random() * 40);
+  const w = size ?? Math.round(W < 640 ? 56 + Math.random() * 14 : 84 + Math.random() * 24);
   const el = document.createElement("span");
   el.className = "crane";
   el.style.width = w + "px";
@@ -107,8 +107,8 @@ function launch({ y = null, size = null, delay = 0 } = {}) {
     dir: leftToRight ? 1 : -1,
     x: leftToRight ? -w - 20 : W + 20,
     y0: y ?? H * (0.12 + Math.random() * 0.6),
-    speed: (W < 640 ? 40 : 55) + Math.random() * 30, // px per second
-    amp: 6 + Math.random() * 10,
+    speed: (W < 640 ? 190 : 300) + Math.random() * 70, // px per second, a crane's steady pace
+    amp: 3 + Math.random() * 4,
     phase: Math.random() * Math.PI * 2,
     climb: 0,
     born: performance.now() + delay,
@@ -122,7 +122,7 @@ function launch({ y = null, size = null, delay = 0 } = {}) {
     if (c.startled) return;
     c.startled = true;
     c.speed *= 2.2;
-    el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.45s"));
+    el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.3s"));
     try {
       sessionStorage.cranesStartled = String(Number(sessionStorage.cranesStartled || 0) + 1);
     } catch {}
@@ -146,7 +146,7 @@ function fly(now) {
     const t = (now - c.born) / 1000;
     c.x += c.dir * c.speed * dt;
     if (c.startled) c.climb += 70 * dt;
-    const y = c.y0 + Math.sin(t * 1.1 + c.phase) * c.amp - c.climb;
+    const y = c.y0 + Math.sin(t * 3 + c.phase) * c.amp - c.climb;
     c.el.style.transform = `translate(${c.x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     if (c.x > innerWidth + 40 || c.x < -c.w - 40 || y < -80) {
       c.el.remove();
@@ -163,7 +163,7 @@ export function startCranes({ first = 1200, crane } = {}) {
   makeLayer();
   setTimeout(() => {
     launch({ y: innerHeight * 0.16 });
-    launch({ y: innerHeight * 0.16 + 26, delay: 900 });
+    launch({ y: innerHeight * 0.16 + 26, delay: 350 });
   }, first);
 }
 
