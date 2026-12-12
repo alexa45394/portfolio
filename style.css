@@ -1745,3 +1745,160 @@ html.name-script .site-name {
   font-size: 2.3rem;
   margin-bottom: 0.6rem;
 }
+
+/* ---------- the tower beside the menu ---------- */
+
+:root {
+  --win: #f4efe3;
+  --iso-top: #fbf8f0;
+  --iso-left: #d5deee;
+  --iso-right: #8ea2c8;
+}
+
+:root[data-theme="night"],
+:root[data-theme="dark"] {
+  --win: #e7c56f;
+  --iso-top: #34466c;
+  --iso-left: #26365a;
+  --iso-right: #182644;
+}
+
+.town {
+  position: relative;
+  margin: 2.5rem auto 0;
+  width: min(20rem, 88%);
+}
+
+.town-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.town-art :is(polygon, path, line) {
+  stroke: var(--ink);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.town-art .f-top {
+  fill: var(--iso-top);
+}
+
+.town-art .f-left {
+  fill: var(--iso-left);
+}
+
+.town-art .f-right {
+  fill: var(--iso-right);
+}
+
+.town-art .hatch {
+  fill: url(#scratch);
+  stroke: none;
+}
+
+.town-art .scratch-line {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+  opacity: 0.55;
+}
+
+.town-art .win {
+  fill: var(--win);
+}
+
+.town-art .door {
+  fill: var(--ink);
+}
+
+.town-art .flag {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.town-art .ground {
+  fill: none;
+}
+
+.town-art .moon path {
+  fill: var(--win);
+  stroke: none;
+}
+
+:root:not([data-theme="night"]):not([data-theme="dark"]) .town-art .moon {
+  display: none;
+}
+
+.crane.orbit {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+@media (min-width: 900px) {
+  .landing main {
+    width: min(66rem, 100% - 5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: 3rem;
+  }
+  .landing .name {
+    margin-inline: 0;
+    font-size: clamp(1.6rem, 3.3vw, 2.8rem);
+  }
+  .town {
+    margin: 0;
+    width: 100%;
+    max-width: 27rem;
+    justify-self: center;
+  }
+}
+
+/* clicking a crane drops the writing off the card, then it settles back */
+.card-text.dropping .fall {
+  animation: fall 0.85s cubic-bezier(0.55, 0, 1, 0.45) var(--d, 0ms) forwards;
+}
+
+.card-text.settling .fall {
+  animation: settle 0.45s ease-out var(--d, 0ms) backwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.crane.orbit {
+  pointer-events: auto;
+}
+
+.card-text.dropping .menu-pointer {
+  opacity: 0 !important;
+  transition: opacity 120ms;
+}
+
+/* scattering cranes must never widen the page */
+body.landing {
+  overflow-x: clip;
+}
+
+@media (max-width: 899px) {
+  .town {
+    width: min(17rem, 80%);
+    margin-top: 1.5rem;
+  }
+}

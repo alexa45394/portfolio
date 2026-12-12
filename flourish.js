@@ -90,10 +90,10 @@ function makeLayer() {
   document.body.append(layer);
 }
 
-function launch({ y = null, size = null, delay = 0 } = {}) {
+function launch({ y = null, size = null, delay = 0, dir = null } = {}) {
   if (flying.size >= 3) return;
   const W = innerWidth, H = innerHeight;
-  const leftToRight = Math.random() < 0.65;
+  const leftToRight = dir ? dir > 0 : Math.random() < 0.65;
   const w = size ?? Math.round(W < 640 ? 56 + Math.random() * 14 : 84 + Math.random() * 24);
   const el = document.createElement("span");
   el.className = "crane";
@@ -121,11 +121,9 @@ function launch({ y = null, size = null, delay = 0 } = {}) {
     e.stopPropagation();
     if (c.startled) return;
     c.startled = true;
+    document.dispatchEvent(new CustomEvent("cranes:scatter"));
     c.speed *= 2.2;
     el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.3s"));
-    try {
-      sessionStorage.cranesStartled = String(Number(sessionStorage.cranesStartled || 0) + 1);
-    } catch {}
   });
   wake();
 }
@@ -157,13 +155,23 @@ function fly(now) {
   else running = false;
 }
 
+document.addEventListener("cranes:scatter", () => {
+  for (const c of flying) {
+    if (c.startled) continue;
+    c.startled = true;
+    c.speed *= 2.2;
+    c.el.querySelectorAll("animateTransform").forEach((a) => a.setAttribute("dur", "0.3s"));
+  }
+});
+
 export function startCranes({ first = 1200, crane } = {}) {
   if (reduce) return;
   paintedCrane = crane || null;
   makeLayer();
   setTimeout(() => {
-    launch({ y: innerHeight * 0.16 });
-    launch({ y: innerHeight * 0.16 + 26, delay: 350 });
+    // one from each side, crossing near the middle
+    launch({ y: innerHeight * 0.18, dir: 1 });
+    launch({ y: innerHeight * 0.26, dir: -1 });
   }, first);
 }
 

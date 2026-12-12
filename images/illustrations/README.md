@@ -16,6 +16,7 @@ box on previews and with `?draft` on the end of any URL.
 | `name-handwriting-still` | The finished name, used at the top of every inner page and on later visits | PNG, transparent |
 | `pointer` | The one game pointer that moves next to the hovered menu word | PNG, transparent, about 48×48 |
 | `crane` | The little red-crowned crane that flies across the paper. Facing right; the site flips it for the other direction | Animated PNG, transparent, looping wingbeat, about 240 px wide |
+| `town` | The little town beside the menu. The cranes circle the spot where the tower is, so keep a tall building near the middle | PNG, transparent, about 720×920 |
 | `click-stamps` | A list of small ornaments, one pressed into the paper at random on each click | PNG, transparent, about 64×64. Draw them in one colour; for night, light lines read best |
 | `doodle` | Your little doodle of yourself under the menu | Animated PNG, transparent, looping |
 
