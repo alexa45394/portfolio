@@ -1701,3 +1701,47 @@ dl.info[hidden]:not(:hover, :focus-within) {
   pointer-events: none;
   z-index: 3;
 }
+
+/* ---------- the name: engraved capitals (default) or copperplate ---------- */
+
+.landing .name,
+.site-name {
+  font-family: var(--display);
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em; /* keeps the spaced capitals centred */
+  white-space: nowrap;
+}
+
+.landing .name {
+  font-size: clamp(1.45rem, 5.6vw, 3rem);
+  margin-inline: -4rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.site-name {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+html.name-script .landing .name,
+html.name-script .site-name {
+  font-family: "Monsieur La Doulaise", "Snell Roundhand", cursive;
+  text-transform: none;
+  letter-spacing: 0;
+  text-indent: 0;
+}
+
+html.name-script .landing .name {
+  margin-inline: 0;
+  font-size: clamp(3.2rem, 11vw, 5.2rem);
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+
+html.name-script .site-name {
+  font-size: 2.3rem;
+  margin-bottom: 0.6rem;
+}
