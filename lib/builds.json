@@ -1,7 +1,7 @@
 [
   {
     "id": "language-recommender",
-    "title": "Building a recommender for my Japanese study",
+    "title": "Building the learner model for my language app",
     "project": "language-recommender",
     "status": "building",
     "intro": "I'm writing this as I build it, so it fills in as I go. The goal is to show you the actual steps, including the parts that don't work the first time.",

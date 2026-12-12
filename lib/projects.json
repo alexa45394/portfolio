@@ -1,146 +1,248 @@
 [
   {
     "id": "markets-break",
-    "title": "Who Wins on Markets Break?",
+    "title": "Who Wins When Markets Break?",
     "tier": "big",
     "tab": "data",
     "featured": true,
-    "status": "building",
+    "status": "shipped",
     "year": "2026",
-    "description": "A data visualization of every Markets Break finance episode: who made the call, who was right, and what the market actually did next.",
-    "question": "Across every episode, whose calls actually held up, and does confidence have anything to do with being right?",
-    "building": [
-      "Episode-by-episode dataset of picks and outcomes",
-      "Price data pulled for each pick's horizon",
-      "Interactive scoreboard and timeline"
-    ],
+    "description": "A group project for DSC 106. It puts old money (gold, bonds, banks, energy) and new money (tech, crypto, innovation stocks) through the same six market crises and shows what $100 in each became.",
+    "question": "Do the assets people call safe actually hold up when markets break?",
+    "building": [],
     "stack": [
-      "Python",
-      "pandas",
-      "D3"
+      "D3",
+      "JavaScript"
     ],
-    "learning": "Scraping and cleaning messy, real-world data into something you can trust.",
+    "learning": "",
     "links": {
-      "repo": "",
-      "demo": "",
+      "repo": "https://github.com/alexa45394/finance-episodes",
+      "demo": "https://alexamaxon.com/finance-episodes/",
       "walkthrough": ""
     },
     "embed": "",
-    "illustration": "markets-break"
+    "illustration": "markets-break",
+    "areas": [
+      "Data Analytics",
+      "Research"
+    ],
+    "results": []
   },
   {
     "id": "language-recommender",
-    "title": "A recommender for my own Japanese study",
+    "title": "Language learning app",
     "tier": "big",
     "tab": "data",
     "featured": true,
     "status": "building",
     "year": "2026",
-    "description": "A recommender system I'm building from scratch (no library doing the hard part) that decides which word or grammar point I should study next.",
-    "question": "Can a model trained on my own review history pick better next cards than a fixed spaced-repetition schedule?",
+    "description": "An app for studying nine languages: English, Japanese, Tagalog, French, Korean, Spanish, Mandarin, German and Arabic. The app works. Now I'm writing the data science behind it myself.",
+    "question": "Can a model trained on my own study history decide what I should review next better than a fixed schedule?",
     "building": [
-      "Logging every review I do",
-      "A recall model that predicts what I'm about to forget",
-      "A ranker that picks the most useful next card"
+      "A learner model with knowledge tracing and forgetting curves",
+      "Difficulty prediction for words and sentences",
+      "A training, evaluation and retraining pipeline"
     ],
     "stack": [
       "Python",
-      "NumPy",
-      "SQLite"
+      "NumPy"
     ],
-    "learning": "Writing the recommender math myself instead of calling a library.",
+    "learning": "",
     "links": {
       "repo": "",
       "demo": "",
       "walkthrough": "language-recommender"
     },
     "embed": "",
-    "illustration": "language-recommender"
+    "illustration": "language-recommender",
+    "areas": [
+      "Applications",
+      "Machine Learning & AI"
+    ],
+    "results": []
   },
   {
     "id": "scheduler",
-    "title": "A scheduling app that learns from me",
+    "title": "Scheduling app",
     "tier": "big",
     "tab": "data",
     "featured": true,
     "status": "building",
     "year": "2026",
-    "description": "A calendar and planning app that collects how long things really take and when I actually get them done, then trains on that data to plan better days.",
-    "question": "If the app watches how I really work, can it predict how long a task will take and when I'll actually do it?",
+    "description": "A planner for my tasks, projects, recipes, groceries and exercise in one place. An LLM handles the conversation. The prediction and optimization underneath are mine.",
+    "question": "If the app records how I really work, can it predict how long a task will take and plan a better day?",
     "building": [
-      "The app itself, with lightweight data collection built in",
-      "A model for task duration and best time of day",
-      "Suggestions that improve as data comes in"
+      "Task duration prediction from my own logged data",
+      "Schedule optimization",
+      "Recipes, groceries and fitness inside the same planner"
     ],
     "stack": [
       "Python",
-      "JavaScript",
-      "scikit-learn"
+      "JavaScript"
     ],
-    "learning": "Designing data collection up front so the model has something good to learn from.",
+    "learning": "",
     "links": {
       "repo": "",
       "demo": "",
       "walkthrough": ""
     },
     "embed": "",
-    "illustration": "scheduler"
+    "illustration": "scheduler",
+    "areas": [
+      "Applications",
+      "Machine Learning & AI",
+      "Mathematics"
+    ],
+    "results": []
   },
   {
     "id": "art-reference-search",
     "title": "Art reference searcher",
     "tier": "big",
     "tab": "data",
-    "status": "idea",
+    "status": "building",
     "year": "2026",
-    "description": "Search for reference images using an image: drop in a rough sketch or photo and get back poses, lighting, and compositions that match.",
+    "description": "Search for drawing references by pose, lighting and composition, starting from an image instead of keywords.",
     "question": "Can image embeddings find the reference an artist actually needs, from a sketch instead of keywords?",
     "building": [
       "Image embedding pipeline",
-      "Nearest-neighbour search over a reference library",
-      "A simple drop-an-image search page"
+      "My own vector search instead of a library",
+      "A drop-an-image search page"
     ],
     "stack": [
       "Python",
-      "PyTorch",
-      "CLIP"
+      "PyTorch"
     ],
-    "learning": "Embeddings and vector search, for a problem I have every time I draw.",
+    "learning": "",
     "links": {
       "repo": "",
       "demo": "",
       "walkthrough": ""
     },
     "embed": "",
-    "illustration": "art-reference-search"
+    "illustration": "art-reference-search",
+    "areas": [
+      "Applications",
+      "Machine Learning & AI",
+      "Creative Work"
+    ],
+    "results": []
   },
   {
     "id": "finance-rag",
-    "title": "Finance news RAG + dashboard",
+    "title": "Finance news RAG",
     "tier": "big",
     "tab": "data",
     "status": "building",
-    "year": "2025",
-    "description": "A retrieval-augmented generation system that summarizes finance news and major market events from multiple sources, with a dashboard to explore them.",
-    "question": "Can I get grounded, cited summaries of what moved the market today, and see them next to the numbers?",
+    "year": "2026",
+    "description": "A retrieval-augmented generation system over finance news, rebuilt from scratch and deployed on AWS. I write the embeddings and retrieval myself.",
+    "question": "Can I get grounded, cited answers about what moved the market, and measure how good the retrieval is?",
     "building": [
-      "News ingestion and chunking",
-      "Retrieval + summarization with sources",
-      "Dashboard linking stories to price moves"
+      "Scheduled ingestion into S3",
+      "Retrieval with a real evaluation: precision, recall and faithfulness",
+      "Deployment on AWS"
     ],
     "stack": [
       "Python",
-      "LLMs",
-      "vector search"
+      "AWS"
     ],
-    "learning": "Evaluating retrieval quality, not just whether the output sounds right.",
+    "learning": "",
     "links": {
       "repo": "",
       "demo": "",
       "walkthrough": ""
     },
     "embed": "",
-    "illustration": "finance-rag"
+    "illustration": "finance-rag",
+    "areas": [
+      "Machine Learning & AI",
+      "Engineering"
+    ],
+    "results": []
+  },
+  {
+    "id": "tokenizer-gpt",
+    "title": "A tokenizer and tiny GPT from scratch",
+    "tier": "big",
+    "tab": "data",
+    "status": "building",
+    "year": "2026",
+    "description": "A byte-level BPE tokenizer and a small GPT, written from the ground up so I understand how language models work.",
+    "question": "",
+    "building": [
+      "Byte-level BPE tokenizer",
+      "Autograd engine",
+      "A tiny GPT trained on my own machine"
+    ],
+    "stack": [
+      "Python",
+      "NumPy"
+    ],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "tokenizer-gpt",
+    "areas": [
+      "Machine Learning & AI",
+      "Engineering"
+    ],
+    "results": []
+  },
+  {
+    "id": "game-ai-lab",
+    "title": "Board and card game AI lab",
+    "tier": "big",
+    "tab": "data",
+    "status": "idea",
+    "year": "2027",
+    "description": "Agents I build for board and card games, played against each other and against people.",
+    "question": "",
+    "building": [],
+    "stack": [],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "game-ai-lab",
+    "draft": true,
+    "areas": [
+      "Research",
+      "Machine Learning & AI"
+    ],
+    "results": []
+  },
+  {
+    "id": "learning-academy",
+    "title": "Learning academy",
+    "tier": "big",
+    "tab": "data",
+    "status": "idea",
+    "year": "2027",
+    "description": "Math, machine learning, data science and finance lessons, plus daily puzzles, in one app.",
+    "question": "",
+    "building": [],
+    "stack": [],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "learning-academy",
+    "draft": true,
+    "areas": [
+      "Applications",
+      "Mathematics"
+    ],
+    "results": []
   },
   {
     "id": "illustration-gallery",
@@ -161,7 +263,11 @@
     },
     "embed": "",
     "illustration": "sketchbook",
-    "draft": true
+    "draft": true,
+    "areas": [
+      "Creative Work"
+    ],
+    "results": []
   },
   {
     "id": "interests",
@@ -182,7 +288,11 @@
     },
     "embed": "",
     "illustration": "interests",
-    "draft": true
+    "draft": true,
+    "areas": [
+      "Creative Work"
+    ],
+    "results": []
   },
   {
     "id": "puzzle-1",
@@ -203,7 +313,11 @@
     },
     "embed": "",
     "illustration": "puzzle-1",
-    "draft": true
+    "draft": true,
+    "areas": [
+      "Creative Work"
+    ],
+    "results": []
   },
   {
     "id": "game-1",
@@ -224,7 +338,11 @@
     },
     "embed": "",
     "illustration": "game-1",
-    "draft": true
+    "draft": true,
+    "areas": [
+      "Creative Work"
+    ],
+    "results": []
   },
   {
     "id": "lol-prediction",
@@ -236,19 +354,27 @@
     "description": "Classifying match outcomes from gameplay and performance features.",
     "links": {
       "repo": ""
-    }
+    },
+    "areas": [
+      "Machine Learning & AI"
+    ],
+    "results": []
   },
   {
-    "id": "garch",
-    "title": "GARCH volatility research on QuantConnect",
+    "id": "garch-momentum",
+    "title": "Momentum and GARCH volatility research",
     "tier": "small",
     "kind": "Quant",
-    "status": "building",
+    "status": "shipped",
     "year": "2026",
-    "description": "Modeling volatility with GARCH and testing it in QuantConnect.",
+    "description": "Momentum research on QuantConnect, with GARCH volatility forecasting.",
     "links": {
       "repo": ""
-    }
+    },
+    "areas": [
+      "Research"
+    ],
+    "results": []
   },
   {
     "id": "research-recreation",
@@ -261,7 +387,11 @@
     "links": {
       "repo": ""
     },
-    "draft": true
+    "draft": true,
+    "areas": [
+      "Research"
+    ],
+    "results": []
   },
   {
     "id": "lab-work",
@@ -274,7 +404,11 @@
     "links": {
       "repo": ""
     },
-    "draft": true
+    "draft": true,
+    "areas": [
+      "Research"
+    ],
+    "results": []
   },
   {
     "id": "black-scholes",
@@ -286,19 +420,12 @@
     "description": "Investigating where Black-Scholes pricing errors widen and how mispricing patterns can be studied quantitatively.",
     "links": {
       "repo": ""
-    }
-  },
-  {
-    "id": "lpl-hackathon",
-    "title": "LPL hackathon: compliance checker",
-    "tier": "small",
-    "kind": "Hackathon",
-    "status": "shipped",
-    "year": "2026",
-    "description": "Automated checks of employee-related financial news against compliance policy.",
-    "links": {
-      "repo": ""
-    }
+    },
+    "areas": [
+      "Research",
+      "Mathematics"
+    ],
+    "results": []
   },
   {
     "id": "math-olympiad",
@@ -310,19 +437,29 @@
     "description": "Exploring how AI systems approach Olympiad-style math problems.",
     "links": {
       "repo": ""
-    }
+    },
+    "areas": [
+      "Machine Learning & AI",
+      "Mathematics"
+    ],
+    "results": []
   },
   {
-    "id": "momentum",
-    "title": "Momentum research",
+    "id": "restaurant-recommender",
+    "title": "Restaurant recommender",
     "tier": "small",
-    "kind": "Quant",
-    "status": "shipped",
-    "year": "2025",
-    "description": "Group research on momentum effects and how they might be applied in a trading setting.",
+    "kind": "ML",
+    "status": "building",
+    "year": "2026",
+    "description": "A group recommender project.",
     "links": {
       "repo": ""
-    }
+    },
+    "draft": true,
+    "areas": [
+      "Machine Learning & AI"
+    ],
+    "results": []
   },
   {
     "id": "commodities",
@@ -334,7 +471,12 @@
     "description": "Time-series forecasting on commodity market data with feature-based models.",
     "links": {
       "repo": ""
-    }
+    },
+    "areas": [
+      "Machine Learning & AI",
+      "Data Analytics"
+    ],
+    "results": []
   },
   {
     "id": "alzheimers",
@@ -346,7 +488,11 @@
     "description": "Predicting Alzheimer's-related outcomes from cleaned and merged clinical datasets.",
     "links": {
       "repo": ""
-    }
+    },
+    "areas": [
+      "Machine Learning & AI"
+    ],
+    "results": []
   },
   {
     "id": "tweets",
@@ -358,6 +504,10 @@
     "description": "NLP analysis of sentiment patterns in political tweets.",
     "links": {
       "repo": ""
-    }
+    },
+    "areas": [
+      "Data Analytics"
+    ],
+    "results": []
   }
 ]
