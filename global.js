@@ -151,13 +151,13 @@ const toggle = document.createElement("button");
 toggle.type = "button";
 toggle.className = "theme-toggle";
 function labelToggle() {
-  const night = root.dataset.theme === "night";
+  const night = root.dataset.theme === "night" || root.dataset.theme === "dark";
   toggle.textContent = night ? "day" : "night";
   toggle.setAttribute("aria-label", night ? "Switch to the day theme" : "Switch to the night theme");
 }
 labelToggle();
 toggle.addEventListener("click", () => {
-  root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
+  root.dataset.theme = root.dataset.theme === "night" || root.dataset.theme === "dark" ? "day" : "night";
   try {
     localStorage.theme = root.dataset.theme;
   } catch {}

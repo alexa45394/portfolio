@@ -31,7 +31,8 @@
 }
 
 /* night: dusty navy card, cream writing, gold foil */
-:root[data-theme="night"] {
+:root[data-theme="night"],
+:root[data-theme="dark"] {
   color-scheme: dark;
 
   --paper: #1c2840;
