@@ -2041,3 +2041,31 @@ body.descending > :not(.sky-shaft) {
 .crane.perched.westward svg {
   transform: scaleX(-1) rotate(-12deg);
 }
+
+/* a plain run of pictures inside an entry */
+.big .gallery {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 2rem 1.75rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.gallery figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-style: italic;
+}

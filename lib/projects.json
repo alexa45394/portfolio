@@ -251,7 +251,7 @@
     "tab": "art",
     "status": "building",
     "year": "2026",
-    "description": "A selection of my illustrations, mostly ink.",
+    "description": "Digital illustrations and paintings I'm proud of.",
     "question": "",
     "building": [],
     "stack": [],
@@ -263,11 +263,37 @@
     },
     "embed": "",
     "illustration": "sketchbook",
-    "draft": true,
     "areas": [
       "Creative Work"
     ],
-    "results": []
+    "results": [],
+    "gallery": [
+      {
+        "src": "images/art/jett.jpg",
+        "alt": "Jett from Valorant leaping through a pastel sky, kunai at her belt",
+        "w": 860,
+        "h": 795,
+        "caption": "Jett, from Valorant"
+      },
+      {
+        "src": "images/art/petals.jpg",
+        "alt": "A pink-haired girl resting her face in her hands among falling petals",
+        "w": 859,
+        "h": 857
+      },
+      {
+        "src": "images/art/sunset.jpg",
+        "alt": "A silver-haired boy in a grey suit with a ruby brooch against a sunset sky",
+        "w": 849,
+        "h": 856
+      },
+      {
+        "src": "images/art/saturn.jpg",
+        "alt": "A painting of a glowing ringed planet over purple and orange clouds",
+        "w": 481,
+        "h": 613
+      }
+    ]
   },
   {
     "id": "interests",

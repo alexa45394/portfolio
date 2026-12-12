@@ -1,6 +1,6 @@
 // One long-form entry (title, question, what's being built, art slot),
 // used by Répertoire and Curiosities.
-import { illoHTML, statusText, escapeHTML, pageURL, manifest, DRAFT } from "./global.js";
+import { illoHTML, statusText, escapeHTML, pageURL, manifest, DRAFT, ROOT } from "./global.js";
 
 const art = await manifest();
 
@@ -25,7 +25,14 @@ export function bigHTML(p) {
     rows.push(`<dt>Results</dt><dd><ul>${p.results.map((r) => `<li>${escapeHTML(r.label)}: ${escapeHTML(String(r.value))}</li>`).join("")}</ul></dd>`);
   if (p.stack?.length) rows.push(`<dt>Tools</dt><dd>${p.stack.map(escapeHTML).join(", ")}</dd>`);
 
-  const hasArt = Boolean(art[p.illustration]) || DRAFT;
+  const hasArt = !p.gallery?.length && (Boolean(art[p.illustration]) || DRAFT);
+  const gallery = p.gallery?.length
+    ? `<div class="gallery">${p.gallery
+        .map(
+          (g) => `<figure><a href="${ROOT}${escapeHTML(g.src)}" target="_blank" rel="noopener"><img src="${ROOT}${escapeHTML(g.src)}" alt="${escapeHTML(g.alt || "")}" width="${g.w || ""}" height="${g.h || ""}" loading="lazy" /></a>${g.caption ? `<figcaption>${escapeHTML(g.caption)}</figcaption>` : ""}</figure>`
+        )
+        .join("")}</div>`
+    : "";
   return `
     <article class="big${hasArt ? " has-visual" : ""}" id="${p.id}">
       <div>
@@ -36,6 +43,7 @@ export function bigHTML(p) {
         ${linksHTML(p)}
         ${p.draft ? `<p class="draft-note">Draft: hidden on the live site until it's filled in</p>` : ""}
       </div>
+      ${gallery}
       ${hasArt ? `<div class="big-visual">${illoHTML(p.illustration, "art for " + p.title)}</div>` : ""}
     </article>`;
 }
