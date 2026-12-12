@@ -3,7 +3,10 @@
 // cranes and drops all the writing off the card; it settles back.
 import { pages, pageURL, manifest, assetURL, fillIllos } from "./global.js";
 import { craneSVG } from "./flourish.js";
-import { TOWER_SVG, ORBIT } from "./scene.js";
+import { DRAFT } from "./global.js";
+
+// where the cranes circle, as fractions of the drawing
+const ORBIT = { x: 0.5, y: 0.38, rx: 0.46, ry: 0.07 };
 
 const { useState, useEffect, useRef, useCallback } = React;
 const html = htm.bind(React.createElement);
@@ -70,7 +73,9 @@ function Tower({ scatter, onCrane }) {
 
   useEffect(() => {
     const fig = ref.current;
-    fig.insertAdjacentHTML("afterbegin", art.town ? `<img class="town-art" src="${assetURL(art.town)}" alt="A small drawn tower" />` : TOWER_SVG);
+    // Alexa's own drawing, or a labelled space for it on previews
+    if (art.town) fig.insertAdjacentHTML("afterbegin", `<img class="town-art" src="${assetURL(art.town)}" alt="" />`);
+    else if (DRAFT) fig.insertAdjacentHTML("afterbegin", `<div class="slot-empty town-slot">Draft: your town drawing. The cranes circle the upper middle.</div>`);
     const birds = [0, 2.1, 4.2].map((phase, i) => {
       const el = document.createElement("span");
       el.className = "crane orbit";

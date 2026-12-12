@@ -1902,3 +1902,7 @@ body.landing {
     margin-top: 1.5rem;
   }
 }
+
+.town-slot {
+  aspect-ratio: 4 / 5;
+}
