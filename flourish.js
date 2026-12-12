@@ -86,7 +86,7 @@ function launch({ y = null, size = null, delay = 0 } = {}) {
   if (flying.size >= 3) return;
   const W = innerWidth, H = innerHeight;
   const leftToRight = Math.random() < 0.65;
-  const w = size ?? Math.round(W < 640 ? 70 + Math.random() * 24 : 96 + Math.random() * 44);
+  const w = size ?? Math.round(W < 640 ? 90 + Math.random() * 24 : 140 + Math.random() * 40);
   const el = document.createElement("span");
   el.className = "crane";
   el.style.width = w + "px";
