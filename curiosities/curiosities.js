@@ -59,14 +59,12 @@ function deduce() {
   if (innerWidth < 700) add("You're reading this on a phone.", { friend: 1, curious: 1 });
   else add("You're at a proper screen.", { recruiter: 1, engineer: 1 });
 
-  const splashes = Number(read("splashCount", 0));
-  if (splashes >= 10) add(`You've spilled ink ${splashes} times now.`, { artist: 3 });
-  else if (splashes > 0) add(`You found the ink (${splashes} ${splashes === 1 ? "splash" : "splashes"}).`, { curious: 1, artist: 1 });
-  else add("You haven't spilled a single drop of ink.", { recruiter: 1 });
+  const stamps = Number(read("stampCount", 0));
+  if (stamps >= 10) add(`You've pressed ${stamps} little ornaments into the paper.`, { artist: 3 });
+  else if (stamps > 0) add(`You found out the paper does something when you click it (${stamps} ${stamps === 1 ? "time" : "times"}).`, { curious: 1, artist: 1 });
+  else add("You haven't clicked the paper once.", { recruiter: 1 });
 
-  const skipped = read("introSkipped");
-  if (skipped === "1") add("You skipped my introduction.", { recruiter: 2 });
-  else if (read("introSeen")) add("You sat through the whole introduction.", { artist: 1, friend: 1 });
+  if (document.documentElement.dataset.theme === "night") add("You're reading by night.", { engineer: 1, artist: 1 });
 
   const first = read("firstHover");
   const firstText = {

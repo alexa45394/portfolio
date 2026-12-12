@@ -126,7 +126,7 @@ let query = "";
 let selectedYear = null;
 
 const years = [...new Set(small.map((p) => p.year))].sort().reverse();
-const shades = ["#14213d", "#3d4b6b", "#6b7690", "#9ba3b6", "#c5cad6"];
+const shades = [1, 2, 3, 4, 5].map((i) => `var(--pie-${i})`);
 const colors = d3.scaleOrdinal().domain(years).range(shades);
 
 function searchFiltered() {
@@ -157,7 +157,7 @@ function renderPie(items) {
     svg
       .append("path")
       .attr("d", arc(a))
-      .attr("fill", colors(a.data.label))
+      .style("fill", colors(a.data.label))
       .attr("class", a.data.label === selectedYear ? "selected" : "")
       .on("click", () => toggle(a.data.label))
       .append("title")

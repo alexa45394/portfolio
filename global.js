@@ -1,7 +1,6 @@
-// Shared by every page: header menu, footer, ink, illustration slots,
+// Shared by every page: header menu, footer, the stationery frame,
+// click stamps, day/night, illustration slots,
 // and helpers other scripts import.
-
-import { enableClickSplashes, enableBrushTrail, inkTransition, usePaintedSplashes } from "./ink.js";
 
 // The site root is wherever this file lives, so links work on
 // alexamaxon.com, github.io/portfolio/, localhost, and previews.
@@ -99,7 +98,7 @@ if (!DRAFT) document.querySelectorAll("[data-draft]").forEach((n) => n.remove())
 // ---------- header + footer (inner pages) ----------
 
 function menuLinkHTML(p, cls = "") {
-  return `<a href="${pageURL(p.path)}" class="${cls}" data-ink><span class="word">${p.word}</span><span class="plain">${p.plain}</span></a>`;
+  return `<a href="${pageURL(p.path)}" class="${cls}"><span class="word">${p.word}</span><span class="plain">${p.plain}</span></a>`;
 }
 
 if (!isLanding) {
@@ -107,8 +106,8 @@ if (!isLanding) {
   const head = document.createElement("header");
   head.className = "site-head";
   head.innerHTML = `
-    <a class="site-name" href="${pageURL("")}" data-ink>Alexa Maxon</a>
-    <nav aria-label="Menu" data-brush>
+    <a class="site-name" href="${pageURL("")}">Alexa Maxon</a>
+    <nav aria-label="Menu">
       ${pages.map((p) => menuLinkHTML(p, p.path === cur ? "current" : "")).join("")}
     </nav>`;
   document.body.prepend(head);
@@ -127,50 +126,87 @@ if (!isLanding) {
   });
 }
 
-// ---------- ink ----------
+// ---------- the stationery frame ----------
 
-manifest().then((m) => {
-  if (Array.isArray(m.splashes) && m.splashes.length) usePaintedSplashes(m.splashes.map(assetURL));
+// One corner piece, mirrored into the other three by CSS: a scalloped
+// notch in the outer rule, a dotted echo, and a small curl.
+const CORNER = `<svg viewBox="0 0 34 34" aria-hidden="true">
+  <rect class="cover" x="-1" y="-1" width="32" height="32"/>
+  <path d="M0.5 31V15.5A15 15 0 0 0 15.5 0.5H31" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path class="dots" d="M7.75 31V20.6A22 22 0 0 0 20.6 7.75H31" fill="none" stroke-width="1.5" stroke-dasharray="0.1 3.4" stroke-linecap="round"/>
+  <circle cx="4.6" cy="4.6" r="2.6" fill="none" stroke="currentColor" stroke-width="1"/>
+  <circle cx="4.6" cy="4.6" r="0.9" fill="currentColor"/>
+</svg>`;
 
-  // brush cursor: Alexa's drawing if present, otherwise a drawn stand-in
-  const brush = m["brush-cursor"]
-    ? `url("${assetURL(m["brush-cursor"])}") 2 2, pointer`
-    : `url("data:image/svg+xml,${encodeURIComponent(BRUSH_SVG)}") 1 1, pointer`;
-  document.documentElement.style.setProperty("--brush", brush);
+const frame = document.createElement("div");
+frame.className = "sheet-frame";
+frame.setAttribute("aria-hidden", "true");
+frame.innerHTML = ["tl", "tr", "bl", "br"].map((c) => `<span class="corner ${c}">${CORNER}</span>`).join("");
+document.body.prepend(frame);
 
-  document.addEventListener("click", (e) => {
-    const a = e.target.closest("a[data-ink]");
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-    e.preventDefault();
-    inkTransition(a.href, a, e.clientX || innerWidth / 2, e.clientY || innerHeight / 2, {
-      floodVideo: m["ink-flood"] ? assetURL(m["ink-flood"]) : null,
-    });
-  });
-});
+// ---------- day / night ----------
 
-const BRUSH_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-<line x1="13" y1="13" x2="30" y2="30" stroke="#6b4f3a" stroke-width="3" stroke-linecap="round"/>
-<line x1="9.5" y1="9.5" x2="13.5" y2="13.5" stroke="#9aa0ab" stroke-width="4.5"/>
-<path d="M1 1 C5 2 9 5 11 8 L8 11 C5 9 2 5 1 1 Z" fill="#14213d"/></svg>`;
-
-for (const el of document.querySelectorAll("[data-brush]")) enableBrushTrail(el);
-
-function bumpSplashCount() {
+const root = document.documentElement;
+const toggle = document.createElement("button");
+toggle.type = "button";
+toggle.className = "theme-toggle";
+function labelToggle() {
+  const night = root.dataset.theme === "night";
+  toggle.textContent = night ? "day" : "night";
+  toggle.setAttribute("aria-label", night ? "Switch to the day theme" : "Switch to the night theme");
+}
+labelToggle();
+toggle.addEventListener("click", () => {
+  root.dataset.theme = root.dataset.theme === "night" ? "day" : "night";
   try {
-    sessionStorage.splashCount = String(Number(sessionStorage.splashCount || 0) + 1);
+    localStorage.theme = root.dataset.theme;
   } catch {}
-}
+  labelToggle();
+});
+document.body.append(toggle);
 
-enableClickSplashes({
-  alpha: isLanding ? 0.95 : 0.4,
-  small: !isLanding,
-  onSplash: bumpSplashCount,
+// ---------- click the paper, press a small ornament ----------
+
+// Stand-ins from the frame's own vocabulary until Alexa's drawings are
+// listed under "click-stamps" in lib/illustrations.json.
+const STAMPS = [
+  // eight-point asterisk, like the card corners
+  `<svg viewBox="-13 -13 26 26"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315]
+    .map((a) => `<line x1="0" y1="-3" x2="0" y2="${a % 90 ? -8 : -11}" transform="rotate(${a})"/>`)
+    .join("")}</g><circle r="1.4" fill="currentColor"/></svg>`,
+  // a ring of dots
+  `<svg viewBox="-13 -13 26 26">${Array.from({ length: 10 }, (_, i) => {
+    const a = (i / 10) * Math.PI * 2;
+    return `<circle cx="${(Math.cos(a) * 9).toFixed(2)}" cy="${(Math.sin(a) * 9).toFixed(2)}" r="1.1" fill="currentColor"/>`;
+  }).join("")}<circle r="2" fill="currentColor"/></svg>`,
+  // a little curl
+  `<svg viewBox="-13 -13 26 26"><path d="M-9 6C-9 -6 7 -9 8 0C9 6 0 7 -1 2C-2 -2 3 -3 3 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
+];
+
+let paintedStamps = [];
+manifest().then((m) => {
+  if (Array.isArray(m["click-stamps"])) paintedStamps = m["click-stamps"].map(assetURL);
 });
 
-// arrival: drop the class once the ink has drained
-if (document.documentElement.classList.contains("ink-arrive")) {
-  setTimeout(() => document.documentElement.classList.remove("ink-arrive"), 2000);
-}
+document.addEventListener("click", (e) => {
+  if (e.button !== 0) return;
+  if (e.target.closest("a, button, input, textarea, select, label, summary, [role=tab], iframe, svg, .no-ink")) return;
+  if (String(getSelection?.() || "").length) return;
+  const s = document.createElement("span");
+  s.className = "stamp";
+  s.setAttribute("aria-hidden", "true");
+  s.style.left = e.pageX + "px";
+  s.style.top = e.pageY + "px";
+  s.style.setProperty("--r", Math.round(Math.random() * 90 - 45) + "deg");
+  s.innerHTML = paintedStamps.length
+    ? `<img src="${paintedStamps[Math.floor(Math.random() * paintedStamps.length)]}" alt="" />`
+    : STAMPS[Math.floor(Math.random() * STAMPS.length)];
+  s.addEventListener("animationend", () => s.remove());
+  document.body.append(s);
+  try {
+    sessionStorage.stampCount = String(Number(sessionStorage.stampCount || 0) + 1);
+  } catch {}
+});
 
 // ---------- contact form (from lab 3) ----------
 

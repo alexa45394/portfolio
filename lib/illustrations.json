@@ -1,11 +1,8 @@
 {
   "name-handwriting": null,
   "name-handwriting-still": null,
-  "intro-video": null,
   "pointer": null,
-  "brush-cursor": null,
-  "splashes": [],
-  "ink-flood": null,
+  "click-stamps": [],
   "doodle": null,
   "markets-break": null,
   "language-recommender": null,

@@ -1,26 +1,52 @@
 /* Alexa Maxon — portfolio
-   Paper, navy ink, one red accent. Bodoni Moda for headlines,
-   EB Garamond for reading, Petit Formal Script for the menu.
-   One column, rules instead of boxes. */
+   Letter paper by day, dusty navy and foil by night. Bodoni Moda for
+   headlines, EB Garamond for reading, Petit Formal Script for the menu.
+   One column, rules instead of boxes, a stationery frame round the sheet. */
 
 :root {
   color-scheme: light;
 
-  --paper: #fbfaf6;
+  --paper: #f7f2e7;
   --ink: #14213d;
-  --ink-deep: #0b1530;
   --muted: #4a5470;
-  --faint: #8a91a5;
-  --line: #d9dce4;
-  --wash: #eef0f5;
-  --red: #b3202a;
+  --faint: #857f72;
+  --line: #ddd5c3;
+  --accent: #b3202a;
+  --frame: #14213d;
+
+  --pie-1: #14213d;
+  --pie-2: #3d4b6b;
+  --pie-3: #6b7690;
+  --pie-4: #9ba3b6;
+  --pie-5: #c5cad6;
 
   --display: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
   --text: "EB Garamond", Garamond, "Iowan Old Style", Georgia, serif;
   --script: "Petit Formal Script", "Snell Roundhand", cursive;
+  --name: "Monsieur La Doulaise", "Snell Roundhand", cursive;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --col: 44rem;
+  --inset: 14px;
+}
+
+/* night: dusty navy card, cream writing, gold foil */
+:root[data-theme="night"] {
+  color-scheme: dark;
+
+  --paper: #1c2840;
+  --ink: #ece6d6;
+  --muted: #b9bccb;
+  --faint: #8c93a8;
+  --line: #34425f;
+  --accent: #d2b26c;
+  --frame: #d2b26c;
+
+  --pie-1: #ece6d6;
+  --pie-2: #c4c4c4;
+  --pie-3: #9aa3b8;
+  --pie-4: #6d7a96;
+  --pie-5: #4a5874;
 }
 
 * {
@@ -33,23 +59,34 @@ html {
 }
 
 body {
+  position: relative;
   margin: 0;
-  background: transparent;
+  background: var(--paper);
   color: var(--ink);
   font: 400 1.2rem/1.6 var(--text);
   font-variant-numeric: oldstyle-nums;
-  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--inset) + 1.25rem) 0 calc(var(--inset) + 0.5rem);
+}
+
+/* quick swap between pages, nothing slow */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 140ms;
 }
 
 main {
   display: block;
-  width: min(var(--col), 100% - 2.5rem);
+  width: min(var(--col), 100% - 3.5rem);
   margin: 0 auto;
   padding-bottom: 2rem;
 }
 
 main.wide {
-  width: min(66rem, 100% - 2.5rem);
+  width: min(66rem, 100% - 3.5rem);
 }
 
 h1,
@@ -88,11 +125,11 @@ a {
 }
 
 a:hover {
-  color: var(--red);
+  color: var(--accent);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--red);
+  outline: 1.5px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -109,7 +146,7 @@ img {
 .kicker {
   font-family: var(--script);
   font-size: 1.35rem;
-  color: var(--red);
+  color: var(--accent);
   margin: 0 0 0.25rem;
 }
 
@@ -141,76 +178,6 @@ hr {
   margin: 2.5rem 0;
 }
 
-/* ink layer sits behind everything; html carries the paper */
-.ink-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.intro-video {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -1;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
-.ink-flood {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-}
-
-.ink-chosen {
-  position: relative;
-  z-index: 90;
-  color: var(--paper) !important;
-  transition: opacity 450ms ease, color 250ms ease;
-}
-
-.ink-chosen * {
-  color: var(--paper) !important;
-}
-
-.ink-chosen.is-leaving {
-  opacity: 0;
-}
-
-/* arriving on a page: the ink drains away, the page settles in */
-html.ink-arrive body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: var(--ink-deep);
-  z-index: 80;
-  pointer-events: none;
-  animation: ink-recede 1.1s 0.1s ease-in forwards;
-}
-
-html.ink-arrive main {
-  animation: page-in 1.4s 0.35s ease-out both;
-}
-
-@keyframes ink-recede {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
-@keyframes page-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -220,22 +187,136 @@ html.ink-arrive main {
   }
 }
 
+/* ---------- the stationery frame round every sheet ---------- */
+
+.sheet-frame {
+  position: absolute;
+  inset: var(--inset);
+  border: 1px solid var(--frame);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sheet-frame::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dotted var(--accent);
+}
+
+.sheet-frame .corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  color: var(--frame);
+  overflow: hidden;
+}
+
+.sheet-frame .corner svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sheet-frame .corner .cover {
+  fill: var(--paper);
+}
+
+.sheet-frame .corner .dots {
+  stroke: var(--accent);
+}
+
+.sheet-frame .tl { top: -1px; left: -1px; }
+.sheet-frame .tr { top: -1px; right: -1px; transform: scaleX(-1); }
+.sheet-frame .bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+.sheet-frame .br { bottom: -1px; right: -1px; transform: scale(-1); }
+
+@media (max-width: 600px) {
+  :root {
+    --inset: 8px;
+  }
+  .sheet-frame .corner {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* clicking the paper presses a small ornament that fades */
+.stamp {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  color: var(--accent);
+  pointer-events: none;
+  z-index: 5;
+  animation: stamp 1.1s ease-out forwards;
+}
+
+.stamp svg,
+.stamp img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) rotate(var(--r, 0deg));
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, 0deg));
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) rotate(var(--r, 0deg));
+  }
+}
+
+/* day / night switch */
+.theme-toggle {
+  position: absolute;
+  top: calc(var(--inset) + 0.9rem);
+  right: calc(var(--inset) + 1.1rem);
+  z-index: 6;
+  background: none;
+  border: 0;
+  padding: 0.2rem 0;
+  font: 1rem/1 var(--text);
+  font-variant: all-small-caps;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+}
+
 /* ---------- header on inner pages ---------- */
 
 .site-head {
-  width: min(66rem, 100% - 2rem);
+  position: relative;
+  z-index: 1;
+  width: min(66rem, 100% - 3.5rem);
   margin: 0 auto 3rem;
-  padding-top: 1.5rem;
+  padding-top: 0.75rem;
   text-align: center;
 }
 
 .site-name {
   display: inline-block;
   text-decoration: none;
-  font-family: var(--script);
-  font-size: 1.7rem;
-  line-height: 1.2;
-  margin-bottom: 1rem;
+  font-family: var(--name);
+  font-size: 2.3rem;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
 }
 
 .site-name img {
@@ -258,7 +339,6 @@ html.ink-arrive main {
   justify-items: center;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
-  cursor: var(--brush, pointer);
 }
 
 .site-head nav a .word {
@@ -277,11 +357,11 @@ html.ink-arrive main {
 }
 
 .site-head nav a:hover .word {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .site-head nav a.current {
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--accent);
 }
 
 @media (max-width: 720px) {
@@ -301,9 +381,11 @@ html.ink-arrive main {
 /* ---------- footer ---------- */
 
 .site-foot {
-  width: min(var(--col), 100% - 2.5rem);
+  position: relative;
+  z-index: 1;
+  width: min(var(--col), 100% - 3.5rem);
   margin: 5rem auto 0;
-  padding: 1.25rem 0 2.5rem;
+  padding: 1.25rem 0 1.5rem;
   border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
@@ -312,26 +394,31 @@ html.ink-arrive main {
   color: var(--muted);
 }
 
-/* ---------- landing ---------- */
+main,
+.site-foot {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- landing: one letter card ---------- */
 
 body.landing {
-  min-height: 100svh;
   display: grid;
   place-items: center;
   overflow-x: hidden;
 }
 
 .landing main {
-  width: min(34rem, 100% - 2.5rem);
+  width: min(34rem, 100% - 3.5rem);
   text-align: center;
-  padding: 3rem 0;
+  padding: 1.5rem 0;
 }
 
 .landing .name {
-  margin: 0 0 0.75rem;
-  font-family: var(--script);
-  font-size: clamp(2.6rem, 9vw, 4.4rem);
-  line-height: 1.3;
+  margin: 0 0 0.5rem;
+  font-family: var(--name);
+  font-size: clamp(3.2rem, 11vw, 5rem);
+  line-height: 1.25;
   font-weight: 400;
 }
 
@@ -347,7 +434,16 @@ body.landing {
   letter-spacing: 0.12em;
   color: var(--muted);
   font-size: 1.15rem;
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.5rem;
+}
+
+/* a short engraved rule with a dot, like a card's divider */
+.landing .rule {
+  display: block;
+  width: 7rem;
+  height: 9px;
+  margin: 0 auto 1.4rem;
+  color: var(--accent);
 }
 
 .game-menu ol {
@@ -364,14 +460,13 @@ body.landing {
   display: grid;
   text-decoration: none;
   padding: 0.15rem 0 0.15rem 2.25rem;
-  cursor: var(--brush, pointer);
 }
 
 .game-menu .word {
   font-family: var(--script);
-  font-size: clamp(1.7rem, 5.5vw, 2.3rem);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
   line-height: 1.35;
-  transition: color 200ms;
+  transition: color 150ms;
 }
 
 .game-menu .plain {
@@ -385,7 +480,7 @@ body.landing {
 
 .game-menu a:hover .word,
 .game-menu a:focus-visible .word {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .game-menu a:focus-visible {
@@ -399,7 +494,7 @@ body.landing {
   width: 1.5rem;
   height: 1.5rem;
   pointer-events: none;
-  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1), opacity 200ms;
+  transition: transform 160ms ease-out, opacity 150ms;
   opacity: 0;
 }
 
@@ -415,7 +510,7 @@ body.landing {
 }
 
 .menu-pointer svg path {
-  fill: var(--ink);
+  fill: var(--accent);
 }
 
 .landing .doodle {
@@ -424,13 +519,13 @@ body.landing {
 }
 
 .landing .hint {
-  margin-top: 2.5rem !important;
+  margin-top: 2rem !important;
   text-align: center;
   font-style: italic;
   color: var(--faint);
   font-size: 1rem;
   margin: 0;
-  transition: opacity 600ms;
+  transition: opacity 300ms;
   pointer-events: none;
 }
 
@@ -438,68 +533,37 @@ body.landing {
   opacity: 0;
 }
 
-.skip {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 1.1rem;
-  background: none;
-  border: 0;
-  padding: 0;
-  font: italic 1rem var(--text);
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-
-/* intro choreography: only while html.intro-play */
+/* the name writes itself in once per visit, then the menu is just there */
 .intro-play .landing .name {
   clip-path: inset(0 100% 0 0);
-  animation: write-in 1.5s 1s linear forwards;
+  animation: write-in 0.9s 0.1s ease-in-out forwards;
 }
 
-.intro-play .landing .tagline {
+.intro-play .landing .tagline,
+.intro-play .landing .rule,
+.intro-play .game-menu,
+.intro-play .landing .hint {
   opacity: 0;
-  animation: soak 0.7s 2.4s ease-out forwards;
-}
-
-.intro-play .game-menu li {
-  opacity: 0;
-  animation: soak 0.7s ease-out forwards;
-  animation-delay: calc(2.7s + var(--i) * 0.11s);
+  animation: show 0.2s 0.9s ease-out forwards;
 }
 
 @keyframes write-in {
   to {
-    clip-path: inset(0 0 0 0);
+    clip-path: inset(0 -10% 0 0);
   }
 }
 
-@keyframes soak {
-  from {
-    opacity: 0;
-    filter: blur(3px);
-  }
+@keyframes show {
   to {
     opacity: 1;
-    filter: none;
   }
-}
-
-.intro-play .landing .hint {
-  opacity: 0;
-  animation: soak 0.7s 3.8s ease-out forwards;
-}
-
-.intro-done .skip {
-  display: none;
 }
 
 /* ---------- draft-only placeholders ---------- */
 
 .draft-note {
   font: 0.8rem/1.4 var(--mono);
-  color: var(--red);
+  color: var(--accent);
   margin: 0.4rem 0 0;
 }
 
@@ -520,6 +584,7 @@ body.landing {
 }
 
 /* ---------- Prélude ---------- */
+
 
 .about-top {
   display: grid;
@@ -644,7 +709,7 @@ body.landing {
 
 .tab[aria-selected="true"] {
   color: var(--ink);
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--accent);
 }
 
 .tab-panel[hidden] {
@@ -749,7 +814,7 @@ body.landing {
 }
 
 .text-button:hover {
-  color: var(--red);
+  color: var(--accent);
 }
 
 @media (max-width: 720px) {
@@ -793,7 +858,7 @@ body.landing {
 }
 
 #projects-pie-plot path.selected {
-  fill: var(--red) !important;
+  fill: var(--accent) !important;
 }
 
 .small-side {
@@ -823,7 +888,7 @@ body.landing {
 }
 
 .legend-item.selected {
-  color: var(--red);
+  color: var(--accent);
 }
 
 .swatch {
@@ -834,7 +899,7 @@ body.landing {
 }
 
 .legend-item.selected .swatch {
-  background: var(--red);
+  background: var(--accent);
 }
 
 .searchBar {
@@ -852,7 +917,7 @@ body.landing {
 
 .searchBar:focus {
   outline: none;
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--accent);
 }
 
 .fry-list {
@@ -941,7 +1006,7 @@ body.landing {
 }
 
 .build-picker a[aria-current="page"] {
-  color: var(--red);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -982,13 +1047,13 @@ body.landing {
 }
 
 .walk .step.is-active {
-  border-left-color: var(--red);
+  border-left-color: var(--accent);
 }
 
 .step-label {
   font-variant: all-small-caps;
   letter-spacing: 0.1em;
-  color: var(--red);
+  color: var(--accent);
   margin: 0 0 0.4rem;
 }
 
@@ -1051,7 +1116,7 @@ body.landing {
 
 .panel svg.chart .line {
   fill: none;
-  stroke: var(--red);
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-dasharray: 1200;
   stroke-dashoffset: 1200;
@@ -1211,7 +1276,7 @@ form textarea {
 form input:focus,
 form textarea:focus {
   outline: none;
-  border-bottom-color: var(--red);
+  border-bottom-color: var(--accent);
 }
 
 form button {
@@ -1221,14 +1286,14 @@ form button {
   padding: 0;
   font: 1.5rem var(--script);
   color: var(--ink);
-  cursor: var(--brush, pointer);
+  cursor: pointer;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
 
 form button:hover {
-  color: var(--red);
+  color: var(--accent);
 }
 
 /* ---------- Meta page (lab 6–8), same markup ---------- */
@@ -1364,7 +1429,7 @@ main:has(#commit-progress) {
 }
 
 .dots circle.selected {
-  fill: var(--red);
+  fill: var(--accent);
   stroke: var(--ink);
   stroke-width: 1.5;
 }
@@ -1465,7 +1530,7 @@ dl.info[hidden]:not(:hover, :focus-within) {
 }
 
 #scatter-story .step.is-active {
-  border-left-color: var(--red);
+  border-left-color: var(--accent);
 }
 
 @media (max-width: 800px) {

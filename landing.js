@@ -1,6 +1,5 @@
-// The landing page: blank paper, a few drops of ink, the name, the menu.
+// The landing page: one letter card with the name and the menu.
 import { pages, pageURL, manifest, assetURL, fillIllos } from "./global.js";
-import { splash } from "./ink.js";
 
 const html = document.documentElement;
 const playing = html.classList.contains("intro-play");
@@ -13,7 +12,7 @@ menu.innerHTML = pages
   .map(
     (p, i) => `
     <li style="--i:${i}">
-      <a href="${pageURL(p.path)}" data-ink>
+      <a href="${pageURL(p.path)}">
         <span class="word">${p.word}</span>
         <span class="plain">${p.plain}</span>
       </a>
@@ -66,61 +65,16 @@ if (m["name-handwriting"]) {
   document.querySelector("#name").innerHTML = `<img src="${assetURL(file)}" alt="Alexa Maxon" />`;
 }
 
-// ---------- the first drops ----------
-
-const W = innerWidth, H = innerHeight;
-const unit = Math.min(W, H);
-const drops =
-  W < 640
-    ? [
-        [0.94, 0.4, 0.09],
-        [0.05, 0.72, 0.11],
-        [0.9, 0.97, 0.05],
-      ]
-    : [
-        [0.15, 0.25, 0.08],
-        [0.85, 0.72, 0.11],
-        [0.79, 0.17, 0.04],
-        [0.2, 0.82, 0.03],
-      ];
-
-if (m["intro-video"]) {
-  const v = document.createElement("video");
-  Object.assign(v, { src: assetURL(m["intro-video"]), muted: true, playsInline: true, autoplay: playing });
-  v.className = "intro-video";
-  document.body.prepend(v);
-  if (!playing) v.addEventListener("loadeddata", () => (v.currentTime = v.duration || 0));
-} else {
-  drops.forEach(([fx, fy, fr], i) =>
-    splash(fx * W, fy * H, {
-      r: fr * unit,
-      persistent: true,
-      delay: playing ? 150 + i * 300 : 0,
-      instant: !playing,
-    })
-  );
-}
-
 // ---------- intro bookkeeping ----------
-
-function finishIntro() {
-  html.classList.remove("intro-play");
-  html.classList.add("intro-done");
-  if (!pointer.classList.contains("is-on")) pointAt(links[0]);
-}
 
 if (playing) {
   try {
     sessionStorage.introSeen = "1";
   } catch {}
-  const done = setTimeout(finishIntro, 4000);
-  document.querySelector("#skip").addEventListener("click", () => {
-    clearTimeout(done);
-    try {
-      sessionStorage.introSkipped = "1";
-    } catch {}
-    finishIntro();
-  });
+  setTimeout(() => {
+    html.classList.remove("intro-play");
+    if (!pointer.classList.contains("is-on")) pointAt(links[0]);
+  }, 1100);
 } else {
   pointAt(links[0]);
 }

@@ -7,22 +7,16 @@
   <meta name="description" content="Alexa Maxon: data science, illustration, and puzzles. UC San Diego." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Petit+Formal+Script&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Petit+Formal+Script&display=swap" />
   <script>
-    // Play the intro once per visit, never for reduced motion.
     try {
+      document.documentElement.dataset.theme =
+        localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+      // the name writes itself in once per visit, never for reduced motion
       if (!sessionStorage.introSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("intro-play");
-      } else {
-        document.documentElement.classList.add("intro-done");
       }
-      if (sessionStorage.inkArrive) {
-        document.documentElement.classList.add("ink-arrive");
-        sessionStorage.removeItem("inkArrive");
-      }
-    } catch (e) {
-      document.documentElement.classList.add("intro-done");
-    }
+    } catch (e) {}
   </script>
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -32,15 +26,15 @@
     <h1 class="name" id="name">Alexa Maxon</h1>
     <p class="tagline">data science, illustration &amp; puzzles</p>
 
-    <nav class="game-menu" aria-label="Menu" data-brush>
+    <svg class="rule" viewBox="0 0 112 9" aria-hidden="true"><path d="M0 4.5H48M64 4.5H112" stroke="currentColor" stroke-width="1"/><circle cx="56" cy="4.5" r="2.2" fill="currentColor"/></svg>
+
+    <nav class="game-menu" aria-label="Menu">
       <ol id="menu"></ol>
     </nav>
 
     <figure class="illo doodle" data-illo="doodle" data-hint="your doodle"></figure>
     <p class="hint" id="hint">Click anywhere on the paper.</p>
   </main>
-
-  <button class="skip" type="button" id="skip">Skip</button>
 
   <script src="global.js" type="module"></script>
   <script src="landing.js" type="module"></script>
