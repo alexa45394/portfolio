@@ -1887,15 +1887,157 @@ body.landing {
   aspect-ratio: 4 / 5;
 }
 
-.crane-tally {
+
+/* ---------- lower in the sky: inner pages and the drop between ---------- */
+
+:root {
+  --sky-low: #ebe3d1; /* day: a shade deeper than the card */
+}
+
+:root[data-theme="night"],
+:root[data-theme="dark"] {
+  --sky-low: #26355a; /* night: a shade lighter */
+}
+
+/* inner pages sit lower in the sky */
+:root:has(body:not(.landing)) {
+  --paper: var(--sky-low);
+}
+
+/* the drop: the card slides up and away, the sky shaft follows */
+.sky-shaft {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 100vh;
+  height: 200vh;
+  z-index: 50;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--paper), var(--sky-low) 55%);
+  animation: rise 1.4s forwards;
+}
+
+body.descending > :not(.sky-shaft) {
+  animation: rise 1.4s forwards;
+}
+
+/* quick past the top, a beat over the fallen cranes, then down to the page */
+@keyframes rise {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.6, 1);
+  }
+  42% {
+    transform: translateY(-120vh);
+    animation-timing-function: linear;
+  }
+  68% {
+    transform: translateY(-140vh);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  100% {
+    transform: translateY(-200vh);
+  }
+}
+
+.sky-ground {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -2rem;
-  margin: 0;
-  text-align: center;
-  font-size: 0.95rem;
-  font-variant: all-small-caps;
-  letter-spacing: 0.1em;
-  color: var(--faint);
+  top: 0;
+  height: 45%;
+  border-bottom: 1px solid var(--line);
+}
+
+.crane.down {
+  position: absolute;
+  top: auto;
+  bottom: -2px;
+  transform-origin: 50% 80%;
+}
+
+.crane.down svg {
+  overflow: visible;
+}
+
+/* flat out on its back */
+.crane.down.flat {
+  transform: rotate(168deg) translateY(10px);
+}
+
+/* rocking, trying to right itself */
+.crane.down.wobble {
+  animation: wobble 0.5s ease-in-out var(--d) infinite alternate;
+}
+
+/* little hops */
+.crane.down.hop {
+  animation: hop 0.45s ease-out var(--d) infinite;
+}
+
+@keyframes wobble {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes hop {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  40% {
+    transform: translateY(-14px) rotate(6deg);
+  }
+}
+
+.crane.passing {
+  position: absolute;
+  left: -120px;
+  animation: pass 1.4s linear forwards;
+}
+
+.crane.passing.westward {
+  left: auto;
+  right: -120px;
+  animation-name: pass-west;
+}
+
+@keyframes pass {
+  to {
+    transform: translateX(70vw);
+  }
+}
+
+@keyframes pass-west {
+  to {
+    transform: translateX(-70vw);
+  }
+}
+
+/* a crane resting on a word: wings folded on its back, legs down */
+.crane.perched .near,
+.crane.perched .far {
+  transform: translate(-2px, -1px) scale(0.85, 0.22);
+}
+
+.crane.perched .legs {
+  transform-box: view-box;
+  transform-origin: -16px 1px;
+  transform: rotate(-88deg);
+}
+
+.crane.perched .streak.thin {
+  display: none;
+}
+
+.crane.perched svg {
+  transform: rotate(-12deg);
+}
+
+.crane.perched.westward svg {
+  transform: scaleX(-1) rotate(-12deg);
 }
