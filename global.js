@@ -178,19 +178,17 @@ document.body.append(toggle);
 
 // Stand-ins from the frame's own vocabulary until Alexa's drawings are
 // listed under "click-stamps" in lib/illustrations.json.
-const STAMPS = [
-  // eight-point asterisk, like the card corners
-  `<svg viewBox="-13 -13 26 26"><g stroke="currentColor" stroke-width="1.3" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315]
-    .map((a) => `<line x1="0" y1="-3" x2="0" y2="${a % 90 ? -8 : -11}" transform="rotate(${a})"/>`)
-    .join("")}</g><circle r="1.4" fill="currentColor"/></svg>`,
-  // a ring of dots
-  `<svg viewBox="-13 -13 26 26">${Array.from({ length: 10 }, (_, i) => {
-    const a = (i / 10) * Math.PI * 2;
-    return `<circle cx="${(Math.cos(a) * 9).toFixed(2)}" cy="${(Math.sin(a) * 9).toFixed(2)}" r="1.1" fill="currentColor"/>`;
-  }).join("")}<circle r="2" fill="currentColor"/></svg>`,
-  // a little curl
-  `<svg viewBox="-13 -13 26 26"><path d="M-9 6C-9 -6 7 -9 8 0C9 6 0 7 -1 2C-2 -2 3 -3 3 0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`,
-];
+// A small rubber stamp: two rings, a dotted ring between, a star in the
+// middle, pressed a little unevenly so it reads as ink, not a vector.
+const STAMP = `<svg viewBox="-20 -20 40 40">
+  <g fill="none" stroke="currentColor">
+    <circle r="17" stroke-width="1.8"/>
+    <circle r="13.5" stroke-width="0.9"/>
+    <circle r="10.5" stroke-width="1.4" stroke-dasharray="0.1 2.6" stroke-linecap="round"/>
+  </g>
+  <path fill="currentColor" d="M0-6.5L1.6-2.2 6.2-2 2.6 0.9 3.9 5.4 0 2.8-3.9 5.4-2.6 0.9-6.2-2-1.6-2.2Z"/>
+</svg>`;
+const STAMPS = [STAMP];
 
 let paintedStamps = [];
 manifest().then((m) => {
