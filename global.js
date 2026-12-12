@@ -126,6 +126,14 @@ if (!isLanding) {
   });
 }
 
+// ---------- cranes and the nib trail ----------
+
+import("./flourish.js").then(async ({ startCranes, startPenTrail }) => {
+  const m = await manifest();
+  startCranes({ first: isLanding ? 1300 : 2500, crane: m.crane ? assetURL(m.crane) : null });
+  startPenTrail();
+});
+
 // ---------- the stationery frame ----------
 
 // One corner piece, mirrored into the other three by CSS: a scalloped
