@@ -22,8 +22,8 @@ box on previews and with `?draft` on the end of any URL.
 
 | Slot | Where it shows |
 | --- | --- |
-| `markets-break`, `language-recommender`, `scheduler`, `art-reference-search`, `finance-rag` | Beside each project in the Répertoire, 4:3 |
-| `sketchbook`, `interests`, `puzzle-1`, `game-1` | Illustration & interests, Puzzles & games |
+| `markets-break`, `language-recommender`, `scheduler`, `art-reference-search`, `finance-rag` | Beside each data science project in the Répertoire, 4:3 |
+| `sketchbook`, `interests`, `puzzle-1`, `game-1` | Beside each entry on Curiosities, 4:3 |
 | `walk-language-recommender-1` | Step 1 of the language recommender walkthrough |
 
 New project? Add a slot here and set `"illustration": "<slot>"` on it in `lib/projects.json`.

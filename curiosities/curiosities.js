@@ -1,4 +1,19 @@
-import { pageURL, escapeHTML } from "../global.js";
+import { pageURL, escapeHTML, fetchJSON, fillIllos, visible, ROOT } from "../global.js";
+import { bigHTML } from "../entries.js";
+
+// ---------- drawings, interests, puzzles and games ----------
+
+const entries = visible(await fetchJSON(ROOT + "lib/projects.json")).filter((p) => p.tier === "big");
+for (const tab of ["art", "games"]) {
+  const list = entries.filter((p) => p.tab === tab);
+  if (!list.length) continue;
+  document.querySelector(`#${tab}`).innerHTML = list.map(bigHTML).join("");
+  document.querySelector(`#${tab}-section`).hidden = false;
+}
+fillIllos();
+const want = decodeURIComponent(location.hash.slice(1));
+if (want) requestAnimationFrame(() => document.getElementById(want === "art" || want === "games" ? want + "-section" : want)?.scrollIntoView());
+
 
 // ---------- elsewhere ----------
 
