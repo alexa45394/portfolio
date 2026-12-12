@@ -335,33 +335,44 @@ function Flock({ caughtRef, onCatch }) {
   return html`<figure class="town" ref=${ref}></figure>`;
 }
 
-// Picking a page: the view drops down through the sky, past every crane
-// you knocked down (lying about, wobbling, trying to get up) and a couple
-// still flying, and lands on the next page, which sits a shade lower in
-// the sky. Under a second and a half.
+// Picking a page: the view drops straight down through the sky, past a
+// clothesline strung between two buildings where every crane you knocked
+// down got tangled up, and lands on the next page. About a second.
+const DROP_MS = 1000;
 function descend(href, caught) {
   if (reduce) return (location.href = href);
-  const H = innerHeight;
   const shaft = document.createElement("div");
   shaft.className = "sky-shaft";
   shaft.setAttribute("aria-hidden", "true");
-  const fallen = Math.min(caught, 14);
+
+  const windows = (n) => Array.from({ length: n }, () => `<i${Math.random() < 0.25 ? ' class="lit"' : ""}></i>`).join("");
+  // the line sags; cranes hang off it at points along the curve
+  const SAG = 70;
+  const hung = Math.min(caught, 9);
   let birds = "";
-  for (let i = 0; i < fallen; i++) {
-    const left = rnd(8, 88), w = rnd(60, 90);
-    const kind = ["flat", "wobble", "hop"][i % 3];
-    birds += `<span class="crane down ${kind}${kind === "flat" ? "" : " perched"}${Math.random() < 0.5 ? " westward" : ""}" style="left:${left}%;width:${w}px;--d:${rnd(0, 0.6).toFixed(2)}s">${craneSVG()}</span>`;
+  for (let i = 0; i < hung; i++) {
+    const t = (i + 1) / (hung + 1) + rnd(-0.03, 0.03);
+    const y = SAG * 4 * t * (1 - t);
+    const w = rnd(72, 92);
+    birds += `<span class="peg" style="left:${(t * 100).toFixed(1)}%;top:${y.toFixed(1)}px"></span>
+      <span class="crane down hung" style="left:calc(${(t * 100).toFixed(1)}% - ${(w * 0.14).toFixed(1)}px);top:${(y - w * 0.743 * 0.69).toFixed(1)}px;width:${w.toFixed(0)}px;--tilt:${rnd(70, 110).toFixed(0)}deg;--d:${rnd(0, 0.5).toFixed(2)}s">${craneSVG()}</span>`;
   }
+  let passing = "";
   for (let i = 0; i < 2; i++) {
-    birds += `<span class="crane passing${i ? " westward" : ""}" style="top:${(0.62 + i * 0.12) * 100}%;width:${rnd(70, 95)}px">${craneSVG()}</span>`;
+    passing += `<span class="crane passing${i ? " westward" : ""}" style="top:${(0.68 + i * 0.1) * 100}%;width:${rnd(70, 95)}px">${craneSVG()}</span>`;
   }
-  shaft.innerHTML = `<div class="sky-ground">${birds}</div>`;
+  shaft.innerHTML = `
+    <div class="sky-street">
+      <div class="bldg left">${windows(18)}</div>
+      <div class="bldg right">${windows(18)}</div>
+      <div class="line">
+        <svg viewBox="0 0 100 ${SAG}" preserveAspectRatio="none"><path d="M0 0Q50 ${SAG * 2} 100 0" vector-effect="non-scaling-stroke"/></svg>
+        ${birds}
+      </div>
+    </div>${passing}`;
   document.body.append(shaft);
   document.body.classList.add("descending");
-  try {
-    sessionStorage.arriveFromSky = "1";
-  } catch {}
-  setTimeout(() => (location.href = href), 1400);
+  setTimeout(() => (location.href = href), DROP_MS);
 }
 
 function Landing() {
@@ -397,7 +408,7 @@ function Landing() {
       <h1 class="name" id="name">
         ${nameFile ? html`<img src=${assetURL(nameFile)} alt="Alexa Maxon" />` : "Alexa Maxon"}
       </h1>
-      <p class="tagline">data science & animation</p>
+      <p class="tagline">data science & other creative endeavors</p>
       <svg class="rule" viewBox="0 0 112 9" aria-hidden="true">
         <path d="M0 4.5H48M64 4.5H112" stroke="currentColor" stroke-width="1" />
         <circle cx="56" cy="4.5" r="2.2" fill="currentColor" />
