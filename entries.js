@@ -20,6 +20,9 @@ export function bigHTML(p) {
   if (p.building?.length)
     rows.push(`<dt>Building</dt><dd><ul>${p.building.map((b) => `<li>${escapeHTML(b)}</li>`).join("")}</ul></dd>`);
   if (p.learning) rows.push(`<dt>Learning</dt><dd>${escapeHTML(p.learning)}</dd>`);
+  // real evaluation numbers, filled in from my apps later: [{ "label": "...", "value": "..." }]
+  if (p.results?.length)
+    rows.push(`<dt>Results</dt><dd><ul>${p.results.map((r) => `<li>${escapeHTML(r.label)}: ${escapeHTML(String(r.value))}</li>`).join("")}</ul></dd>`);
   if (p.stack?.length) rows.push(`<dt>Tools</dt><dd>${p.stack.map(escapeHTML).join(", ")}</dd>`);
 
   const hasArt = Boolean(art[p.illustration]) || DRAFT;
