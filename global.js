@@ -130,7 +130,8 @@ if (!isLanding) {
 
 import("./flourish.js").then(async ({ startCranes, startPenTrail }) => {
   const m = await manifest();
-  startCranes({ first: isLanding ? 1300 : 2500, crane: m.crane ? assetURL(m.crane) : null });
+  // the cranes greet you once, on the landing card
+  if (isLanding) startCranes({ first: 900, crane: m.crane ? assetURL(m.crane) : null });
   startPenTrail();
 });
 

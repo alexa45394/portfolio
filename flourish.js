@@ -1,5 +1,5 @@
-// The playful layer: little red-crowned cranes that cross the paper now
-// and then, and a fine nib trail that follows the mouse.
+// The playful layer: a pair of red-crowned cranes that cross the paper
+// when the site opens, and a fine nib trail that follows the mouse.
 // Both stay off for reduced motion. Cranes are drawn stand-ins until
 // Alexa's own crane drawing is listed as "crane" in lib/illustrations.json.
 
@@ -9,31 +9,67 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 
 // ---------- cranes ----------
 
-// One crane flying right, drawn round its body. Each wing is drawn from
-// its shoulder so a vertical scale makes it beat.
-function wing(cls, begin) {
-  return `<g class="${cls}" transform="translate(-2 -3)">
-    <g>
-      <path class="feathers" d="M2 0C6-14 2-30-12-45L-16-40-19-43-22-38-26-40-29-35-33-36-35-31-39-31C-30-21-19-9-10 2Z"/>
-      <path class="tips" d="M-16-40-19-43-22-38-26-40-29-35-33-36-35-31-39-31C-35-27-31-23-27-19C-24-26-20-33-16-40Z"/>
-      <animateTransform attributeName="transform" type="scale" values="1 1;1 -0.38;1 1" keyTimes="0;0.5;1"
-        calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.1s" begin="${begin}" repeatCount="indefinite"/>
+// One crane flying right, painted in the manner of silver ink on card:
+// feathered wings that shade to pale blue at the tips, long trailing
+// strokes, a red crown. Each wing is drawn from its shoulder so a
+// vertical scale makes it beat.
+let craneCount = 0;
+
+function feathers(n, reach, len) {
+  // the arm runs up and back from the shoulder; feathers lie along it,
+  // swept back, longest at the tip like primaries
+  const ax = -reach * 0.42, ay = -reach;
+  let out = `<path d="M0 0Q${(ax * 0.2).toFixed(1)} ${(ay * 0.6).toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)}Q${(ax * 0.6).toFixed(1)} ${(ay * 0.45).toFixed(1)} -8 2Z"/>`;
+  for (let i = 0; i < n; i++) {
+    const t = i / (n - 1);
+    const bx = ax * t, by = ay * t;
+    const ang = ((198 + 42 * t) * Math.PI) / 180;
+    const L = len * (0.45 + 0.55 * t);
+    const tx = bx + Math.cos(ang) * L, ty = by + Math.sin(ang) * L;
+    const mx = (bx + tx) / 2, my = (by + ty) / 2;
+    const px = -(ty - by) / L, py = (tx - bx) / L;
+    const w = 2.6 + 1.2 * t;
+    out += `<path d="M${bx.toFixed(1)} ${by.toFixed(1)}Q${(mx + px * w).toFixed(1)} ${(my + py * w).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(mx - px * w * 0.5).toFixed(1)} ${(my - py * w * 0.5).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}Z"/>`;
+  }
+  return out;
+}
+
+const NEAR = feathers(9, 30, 30);
+const FAR = feathers(8, 25, 25);
+
+function wing(cls, begin, shape, id) {
+  return `<g class="${cls}" transform="translate(${cls === "far" ? "4 -4" : "0 -2"})">
+    <g fill="url(#${id}-w)">
+      ${shape}
+      <animateTransform attributeName="transform" type="scale" values="1 1;1 -0.4;1 1" keyTimes="0;0.5;1"
+        calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1" dur="1.2s" begin="${begin}" repeatCount="indefinite"/>
     </g>
   </g>`;
 }
 
-export const CRANE_SVG = `<svg viewBox="-62 -48 124 64" aria-hidden="true">
-  ${wing("far", "-0.12s")}
-  <path class="legs" d="M-14 2L-50 5M-14 1L-49 2"/>
-  <path class="black" d="M-17-2C-25-6-32-3-31 2C-29 5-22 4-17 2Z"/>
-  <ellipse class="body" cx="0" cy="0" rx="19" ry="5.6"/>
-  <path class="neck" d="M15-2C25-5 35-8 45-9"/>
-  <path class="nape" d="M17-3.2C25-5.4 31-7.2 37-8.2"/>
-  <ellipse class="black" cx="47" cy="-9.4" rx="3" ry="2.3"/>
-  <circle class="crown" cx="47.6" cy="-11" r="1.35"/>
-  <path class="beak" d="M49.5-9.2L58-7.4"/>
-  ${wing("near", "0s")}
+export function craneSVG() {
+  const id = "crane" + ++craneCount;
+  return `<svg viewBox="-80 -64 140 104" aria-hidden="true">
+  <defs>
+    <linearGradient id="${id}-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-30" y2="-40">
+      <stop offset="0.25" class="c-silver"/><stop offset="1" class="c-blue"/>
+    </linearGradient>
+    <linearGradient id="${id}-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="c-silver"/><stop offset="1" class="c-shade"/>
+    </linearGradient>
+  </defs>
+  ${wing("far", "-0.15s", FAR, id)}
+  <path class="streak" d="M-20 0C-38 3-50 12-68 30"/>
+  <path class="streak thin" d="M-18 1C-34 8-42 20-47 37"/>
+  <path class="streak thin" d="M-21-1C-36 0-48 4-62 13"/>
+  <path fill="url(#${id}-b)" d="M15-3C6-9-14-8-24-1C-14 4 5 4 15-3Z"/>
+  <path fill="url(#${id}-b)" d="M12-3.5C22-9 32-13 43-13.8L43.4-12.2C32-11.4 22-7 13-1.5Z"/>
+  <ellipse class="head" cx="45.5" cy="-13" rx="3" ry="2.1"/>
+  <circle class="crown" cx="46" cy="-14.6" r="1.25"/>
+  <path class="beak" d="M48.3-12.6L54.5-10.9"/>
+  ${wing("near", "0s", NEAR, id)}
 </svg>`;
+}
 
 let layer;
 let paintedCrane = null;
@@ -54,7 +90,7 @@ function launch({ y = null, size = null, delay = 0 } = {}) {
   const el = document.createElement("span");
   el.className = "crane";
   el.style.width = w + "px";
-  el.innerHTML = paintedCrane ? `<img src="${paintedCrane}" alt="" />` : CRANE_SVG;
+  el.innerHTML = paintedCrane ? `<img src="${paintedCrane}" alt="" />` : craneSVG();
   if (!leftToRight) el.classList.add("westward");
   layer.append(el);
 
@@ -113,29 +149,14 @@ function fly(now) {
   else running = false;
 }
 
-function schedule() {
-  setTimeout(() => {
-    if (!document.hidden) {
-      launch();
-      // sometimes a pair, flying together
-      if (Math.random() < 0.35) {
-        const lead = [...flying].pop();
-        if (lead) launch({ y: lead.y0 + 18 + Math.random() * 14, delay: 500 + Math.random() * 700 });
-      }
-    }
-    schedule();
-  }, 12000 + Math.random() * 14000);
-}
-
 export function startCranes({ first = 1200, crane } = {}) {
   if (reduce) return;
   paintedCrane = crane || null;
   makeLayer();
   setTimeout(() => {
-    launch({ y: innerHeight * 0.18 });
-    launch({ y: innerHeight * 0.18 + 22, delay: 900, size: null });
+    launch({ y: innerHeight * 0.16 });
+    launch({ y: innerHeight * 0.16 + 26, delay: 900 });
   }, first);
-  schedule();
 }
 
 // ---------- the nib trail ----------
