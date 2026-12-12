@@ -15,7 +15,7 @@ const css = (name) => getComputedStyle(document.documentElement).getPropertyValu
 // vertical scale makes it beat.
 let craneCount = 0;
 
-function feathers(n, reach, len) {
+function feathers(n, reach, len, id) {
   // the arm runs up and back from the shoulder; feathers lie along it,
   // swept back, longest at the tip like primaries
   const ax = -reach * 0.42, ay = -reach;
@@ -29,13 +29,12 @@ function feathers(n, reach, len) {
     const mx = (bx + tx) / 2, my = (by + ty) / 2;
     const px = -(ty - by) / L, py = (tx - bx) / L;
     const w = 2.6 + 1.2 * t;
-    out += `<path d="M${bx.toFixed(1)} ${by.toFixed(1)}Q${(mx + px * w).toFixed(1)} ${(my + py * w).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(mx - px * w * 0.5).toFixed(1)} ${(my - py * w * 0.5).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}Z"/>`;
+    const dark = t < 0.45 ? ` fill="url(#${id}-k)"` : "";
+    out += `<path${dark} d="M${bx.toFixed(1)} ${by.toFixed(1)}Q${(mx + px * w).toFixed(1)} ${(my + py * w).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(mx - px * w * 0.5).toFixed(1)} ${(my - py * w * 0.5).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}Z"/>`;
   }
   return out;
 }
 
-const NEAR = feathers(9, 30, 30);
-const FAR = feathers(8, 25, 25);
 
 function wing(cls, begin, shape, id) {
   return `<g class="${cls}" transform="translate(${cls === "far" ? "4 -4" : "0 -2"})">
@@ -54,20 +53,29 @@ export function craneSVG() {
     <linearGradient id="${id}-w" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-30" y2="-40">
       <stop offset="0.25" class="c-silver"/><stop offset="1" class="c-blue"/>
     </linearGradient>
+    <linearGradient id="${id}-k" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-30" y2="-10">
+      <stop offset="0" class="c-ink"/><stop offset="1" class="c-inkfade"/>
+    </linearGradient>
+    <linearGradient id="${id}-n" gradientUnits="userSpaceOnUse" x1="12" y1="0" x2="44" y2="0">
+      <stop offset="0" class="c-silver"/><stop offset="0.3" class="c-ink"/><stop offset="1" class="c-ink"/>
+    </linearGradient>
     <linearGradient id="${id}-b" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" class="c-silver"/><stop offset="1" class="c-shade"/>
     </linearGradient>
   </defs>
-  ${wing("far", "-0.15s", FAR, id)}
-  <path class="streak" d="M-20 0C-38 3-50 12-68 30"/>
-  <path class="streak thin" d="M-18 1C-34 8-42 20-47 37"/>
-  <path class="streak thin" d="M-21-1C-36 0-48 4-62 13"/>
+  ${wing("far", "-0.15s", feathers(8, 25, 25, id), id)}
+  <path class="legs" d="M-16 1C-30 3-44 4-60 6"/>
+  <path class="legs" d="M-16 2C-30 5-43 7-58 10"/>
+  <path class="streak thin" d="M-22-1C-34-1-44 2-54 8"/>
+  <path fill="url(#${id}-k)" d="M-16-3C-24-7-31-4-30 1C-27 3-21 2-16 0Z"/>
   <path fill="url(#${id}-b)" d="M15-3C6-9-14-8-24-1C-14 4 5 4 15-3Z"/>
-  <path fill="url(#${id}-b)" d="M12-3.5C22-9 32-13 43-13.8L43.4-12.2C32-11.4 22-7 13-1.5Z"/>
-  <ellipse class="head" cx="45.5" cy="-13" rx="3" ry="2.1"/>
-  <circle class="crown" cx="46" cy="-14.6" r="1.25"/>
-  <path class="beak" d="M48.3-12.6L54.5-10.9"/>
-  ${wing("near", "0s", NEAR, id)}
+  <path fill="url(#${id}-n)" d="M12-3.5C22-9 32-13 43-13.8L43.6-11.8C32-11 22-6.6 13-1.2Z"/>
+  <path class="nape" d="M16-4.6C23-8.4 29-10.6 35-12"/>
+  <ellipse class="face" cx="45.6" cy="-12.9" rx="3.1" ry="2.2"/>
+  <ellipse class="cheek" cx="44.6" cy="-12.2" rx="1.4" ry="0.9"/>
+  <circle class="crown" cx="46.2" cy="-14.7" r="1.45"/>
+  <path class="beak" d="M48.4-12.6L55-10.8"/>
+  ${wing("near", "0s", feathers(9, 30, 30, id), id)}
 </svg>`;
 }
 

@@ -1575,6 +1575,8 @@ dl.info[hidden]:not(:hover, :focus-within) {
   --crane-blue: #6f8fcc;
   --crane-shade: #c2d0ec;
   --crane-edge: #b9c8e4;
+  --crane-ink: #1b2a4e;
+  --crane-inkfade: #4b6197;
 }
 
 :root[data-theme="night"],
@@ -1583,6 +1585,8 @@ dl.info[hidden]:not(:hover, :focus-within) {
   --crane-blue: #9db9ec;
   --crane-shade: #c3d1ec;
   --crane-edge: transparent;
+  --crane-ink: #0a1122;
+  --crane-inkfade: #34497a;
 }
 
 .crane-sky {
@@ -1649,8 +1653,35 @@ dl.info[hidden]:not(:hover, :focus-within) {
   opacity: 0.6;
 }
 
-.crane .head {
+.crane .c-ink {
+  stop-color: var(--crane-ink);
+}
+
+.crane .c-inkfade {
+  stop-color: var(--crane-inkfade);
+}
+
+.crane .face {
+  fill: var(--crane-ink);
+}
+
+.crane .cheek {
   fill: var(--crane-silver);
+}
+
+.crane .nape {
+  fill: none;
+  stroke: var(--crane-silver);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.crane .legs {
+  fill: none;
+  stroke: var(--crane-ink);
+  stroke-width: 0.75;
+  stroke-linecap: round;
 }
 
 .crane .beak {
