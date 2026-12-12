@@ -3,24 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alexa: Personal site and portfolio</title>
+  <title>Alexa Maxon</title>
+  <meta name="description" content="Alexa Maxon: data science, illustration, and puzzles. UC San Diego." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Petit+Formal+Script&display=swap" />
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day");
+      // the name writes itself in once per visit, never for reduced motion
+      if (!sessionStorage.introSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("intro-play");
+      }
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="style.css" />
 </head>
 
-<body>
-  <h1>Alexandra Maxon</h1>
-  <p>
-    I am a UCSD Data Science student interested in machine learning, data visualization, and quantitative finance.
-  </p>
-  <img src="images/me.jpg" alt="Photo of me" />
+<body class="landing">
+  <main>
+    <noscript><h1 class="name">Alexa Maxon</h1></noscript>
+  </main>
 
-<h2>Latest Projects</h2>
-<div class="projects"></div>
-
-<h2>GitHub Profile Stats</h2>
-<div id="profile-stats"></div>
-
-<script src="global.js" type="module"></script>
-<script src="index.js" type="module" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+  <script src="global.js" type="module"></script>
+  <script src="landing.js" type="module"></script>
 </body>
 </html>

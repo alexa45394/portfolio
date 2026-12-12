@@ -3,25 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects</title>
+  <title>Répertoire · Alexa Maxon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Petit+Formal+Script&display=swap" />
+  <script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"night":"day")}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
 </head>
 <body>
-  <h1 class="projects-title">Projects</h1>
+  <main>
+    <p class="kicker">Répertoire</p>
+    <h1>Projects</h1>
 
-  <div class="chart-layout">
-    <svg id="projects-pie-plot" viewBox="-50 -50 100 100"></svg>
-    <ul class="legend"></ul>
-  </div>
+    <section id="big" class="tab-panel"></section>
 
-  <input
-    class="searchBar"
-    type="search"
-    aria-label="Search projects"
-    placeholder="🔍 Search projects..."
-  />
+    <h2 class="projects-title">Small fry</h2>
+    <p class="muted">Smaller projects, research and class work.</p>
 
-  <div class="projects"></div>
+    <div class="small-tools">
+      <svg id="projects-pie-plot" viewBox="-50 -50 100 100" aria-label="Small projects by year"></svg>
+      <div class="small-side">
+        <ul class="legend"></ul>
+        <input class="searchBar" type="search" aria-label="Search small projects" placeholder="Search" />
+      </div>
+    </div>
+
+    <ul class="fry-list"></ul>
+  </main>
 
   <script src="../global.js" type="module"></script>
   <script src="projects.js" type="module"></script>

@@ -1,80 +1,363 @@
 [
   {
-    "title": "AI Calendar Productivity App",
-    "year": "2025",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A concept project for an AI-powered calendar and productivity assistant that helps users prioritize tasks, organize schedules, and manage deadlines more effectively."
+    "id": "markets-break",
+    "title": "Who Wins on Markets Break?",
+    "tier": "big",
+    "tab": "data",
+    "featured": true,
+    "status": "building",
+    "year": "2026",
+    "description": "A data visualization of every Markets Break finance episode: who made the call, who was right, and what the market actually did next.",
+    "question": "Across every episode, whose calls actually held up, and does confidence have anything to do with being right?",
+    "building": [
+      "Episode-by-episode dataset of picks and outcomes",
+      "Price data pulled for each pick's horizon",
+      "Interactive scoreboard and timeline"
+    ],
+    "stack": [
+      "Python",
+      "pandas",
+      "D3"
+    ],
+    "learning": "Scraping and cleaning messy, real-world data into something you can trust.",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "markets-break"
   },
   {
-    "title": "Momentum Research Project",
-    "year": "2025",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A group research project exploring momentum-based ideas, with a focus on identifying patterns and analyzing how they might be applied in a financial setting."
+    "id": "language-recommender",
+    "title": "A recommender for my own Japanese study",
+    "tier": "big",
+    "tab": "data",
+    "featured": true,
+    "status": "building",
+    "year": "2026",
+    "description": "A recommender system I'm building from scratch (no library doing the hard part) that decides which word or grammar point I should study next.",
+    "question": "Can a model trained on my own review history pick better next cards than a fixed spaced-repetition schedule?",
+    "building": [
+      "Logging every review I do",
+      "A recall model that predicts what I'm about to forget",
+      "A ranker that picks the most useful next card"
+    ],
+    "stack": [
+      "Python",
+      "NumPy",
+      "SQLite"
+    ],
+    "learning": "Writing the recommender math myself instead of calling a library.",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": "language-recommender"
+    },
+    "embed": "",
+    "illustration": "language-recommender"
   },
   {
-    "title": "Kaggle Commodities Forecasting",
-    "year": "2025",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A forecasting project based on commodity market data, built around time series prediction and feature-based modeling."
+    "id": "scheduler",
+    "title": "A scheduling app that learns from me",
+    "tier": "big",
+    "tab": "data",
+    "featured": true,
+    "status": "building",
+    "year": "2026",
+    "description": "A calendar and planning app that collects how long things really take and when I actually get them done, then trains on that data to plan better days.",
+    "question": "If the app watches how I really work, can it predict how long a task will take and when I'll actually do it?",
+    "building": [
+      "The app itself, with lightweight data collection built in",
+      "A model for task duration and best time of day",
+      "Suggestions that improve as data comes in"
+    ],
+    "stack": [
+      "Python",
+      "JavaScript",
+      "scikit-learn"
+    ],
+    "learning": "Designing data collection up front so the model has something good to learn from.",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "scheduler"
   },
   {
-    "title": "Finance News RAG",
-    "year": "2025",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A retrieval-augmented generation project designed to summarize finance news and major market events from multiple sources."
+    "id": "art-reference-search",
+    "title": "Art reference searcher",
+    "tier": "big",
+    "tab": "data",
+    "status": "idea",
+    "year": "2026",
+    "description": "Search for reference images using an image: drop in a rough sketch or photo and get back poses, lighting, and compositions that match.",
+    "question": "Can image embeddings find the reference an artist actually needs, from a sketch instead of keywords?",
+    "building": [
+      "Image embedding pipeline",
+      "Nearest-neighbour search over a reference library",
+      "A simple drop-an-image search page"
+    ],
+    "stack": [
+      "Python",
+      "PyTorch",
+      "CLIP"
+    ],
+    "learning": "Embeddings and vector search, for a problem I have every time I draw.",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "art-reference-search"
   },
   {
-    "title": "Alzheimer’s Prediction Model",
+    "id": "finance-rag",
+    "title": "Finance news RAG + dashboard",
+    "tier": "big",
+    "tab": "data",
+    "status": "building",
+    "year": "2025",
+    "description": "A retrieval-augmented generation system that summarizes finance news and major market events from multiple sources, with a dashboard to explore them.",
+    "question": "Can I get grounded, cited summaries of what moved the market today, and see them next to the numbers?",
+    "building": [
+      "News ingestion and chunking",
+      "Retrieval + summarization with sources",
+      "Dashboard linking stories to price moves"
+    ],
+    "stack": [
+      "Python",
+      "LLMs",
+      "vector search"
+    ],
+    "learning": "Evaluating retrieval quality, not just whether the output sounds right.",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "finance-rag"
+  },
+  {
+    "id": "illustration-gallery",
+    "title": "Sketchbook",
+    "tier": "big",
+    "tab": "art",
+    "status": "building",
+    "year": "2026",
+    "description": "A selection of my illustrations, mostly ink.",
+    "question": "",
+    "building": [],
+    "stack": [],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "sketchbook",
+    "draft": true
+  },
+  {
+    "id": "interests",
+    "title": "Things I'm into",
+    "tier": "big",
+    "tab": "art",
+    "status": "building",
+    "year": "2026",
+    "description": "Japanese, drawing, and the other things I spend my time on.",
+    "question": "",
+    "building": [],
+    "stack": [],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "interests",
+    "draft": true
+  },
+  {
+    "id": "puzzle-1",
+    "title": "Puzzle (title TBD)",
+    "tier": "big",
+    "tab": "games",
+    "status": "idea",
+    "year": "2026",
+    "description": "A puzzle I made, and what I built alongside it.",
+    "question": "",
+    "building": [],
+    "stack": [],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "puzzle-1",
+    "draft": true
+  },
+  {
+    "id": "game-1",
+    "title": "Game (title TBD)",
+    "tier": "big",
+    "tab": "games",
+    "status": "idea",
+    "year": "2026",
+    "description": "A game I made. Set \"embed\" to its URL to make it playable here.",
+    "question": "",
+    "building": [],
+    "stack": [],
+    "learning": "",
+    "links": {
+      "repo": "",
+      "demo": "",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "game-1",
+    "draft": true
+  },
+  {
+    "id": "lol-prediction",
+    "title": "League of Legends win prediction",
+    "tier": "small",
+    "kind": "ML",
+    "status": "building",
+    "year": "2026",
+    "description": "Classifying match outcomes from gameplay and performance features.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "garch",
+    "title": "GARCH volatility research on QuantConnect",
+    "tier": "small",
+    "kind": "Quant",
+    "status": "building",
+    "year": "2026",
+    "description": "Modeling volatility with GARCH and testing it in QuantConnect.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "research-recreation",
+    "title": "Recreating a published research paper",
+    "tier": "small",
+    "kind": "Research",
+    "status": "idea",
+    "year": "2026",
+    "description": "Which paper, and how close I got to its results.",
+    "links": {
+      "repo": ""
+    },
+    "draft": true
+  },
+  {
+    "id": "lab-work",
+    "title": "Research lab work",
+    "tier": "small",
+    "kind": "Research",
+    "status": "idea",
+    "year": "2026",
+    "description": "The lab I work in, and what I do there.",
+    "links": {
+      "repo": ""
+    },
+    "draft": true
+  },
+  {
+    "id": "black-scholes",
+    "title": "Black-Scholes error margin research",
+    "tier": "small",
+    "kind": "Quant",
+    "status": "building",
+    "year": "2026",
+    "description": "Investigating where Black-Scholes pricing errors widen and how mispricing patterns can be studied quantitatively.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "lpl-hackathon",
+    "title": "LPL hackathon: compliance checker",
+    "tier": "small",
+    "kind": "Hackathon",
+    "status": "shipped",
+    "year": "2026",
+    "description": "Automated checks of employee-related financial news against compliance policy.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "math-olympiad",
+    "title": "AI Math Olympiad solver",
+    "tier": "small",
+    "kind": "ML",
+    "status": "building",
+    "year": "2026",
+    "description": "Exploring how AI systems approach Olympiad-style math problems.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "momentum",
+    "title": "Momentum research",
+    "tier": "small",
+    "kind": "Quant",
+    "status": "shipped",
+    "year": "2025",
+    "description": "Group research on momentum effects and how they might be applied in a trading setting.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "commodities",
+    "title": "Kaggle commodities forecasting",
+    "tier": "small",
+    "kind": "ML",
+    "status": "shipped",
+    "year": "2025",
+    "description": "Time-series forecasting on commodity market data with feature-based models.",
+    "links": {
+      "repo": ""
+    }
+  },
+  {
+    "id": "alzheimers",
+    "title": "Alzheimer's prediction model",
+    "tier": "small",
+    "kind": "ML",
+    "status": "shipped",
     "year": "2024",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A machine learning project focused on predicting Alzheimer’s-related outcomes using cleaned and merged datasets."
+    "description": "Predicting Alzheimer's-related outcomes from cleaned and merged clinical datasets.",
+    "links": {
+      "repo": ""
+    }
   },
   {
-    "title": "Sentiment Analysis on Political Tweets",
+    "id": "tweets",
+    "title": "Sentiment in political tweets",
+    "tier": "small",
+    "kind": "NLP",
+    "status": "shipped",
     "year": "2022",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A project analyzing sentiment patterns in political tweets using natural language processing techniques."
-  },
-  {
-    "title": "Black-Scholes Error Margin Research Project",
-    "year": "2026",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A research-oriented project investigating where Black-Scholes pricing errors widen and how mispricing patterns might be studied quantitatively."
-  },
-  {
-    "title": "League of Legends Win Classification Prediction",
-    "year": "2026",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A classification project using League of Legends match data to predict game outcomes based on gameplay and performance features."
-  },
-  {
-    "title": "LPL Hackathon Compliance Project",
-    "year": "2026",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A hackathon project focused on checking employee-related financial news and policy compliance using automated workflows."
-  },
-  {
-    "title": "AI Math Olympiad Solver",
-    "year": "2026",
-    "image": "https://vis-society.github.io/labs/2/images/empty.svg",
-    "description": "A project exploring how AI systems might approach and solve Olympiad-style mathematics problems."
-  },
-  {
-    "title": "Lorem ipsum dolor sit.",
-    "year": "2026",
-    "image": "https://dsc106.com/labs/lab02/images/empty.svg",
-    "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam dolor quos, quod assumenda explicabo odio, nobis ipsa laudantium quas eum veritatis ullam sint porro minima modi molestias doloribus cumque odit."
-  },
-  {
-    "title": "Lorem ipsum dolor sit.",
-    "year": "2026",
-    "image": "https://dsc106.com/labs/lab02/images/empty.svg",
-    "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam dolor quos, quod assumenda explicabo odio, nobis ipsa laudantium quas eum veritatis ullam sint porro minima modi molestias doloribus cumque odit."
-  },
-  {
-    "title": "Lorem ipsum dolor sit.",
-    "year": "2026",
-    "image": "https://dsc106.com/labs/lab02/images/empty.svg",
-    "description": "Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam dolor quos, quod assumenda explicabo odio, nobis ipsa laudantium quas eum veritatis ullam sint porro minima modi molestias doloribus cumque odit."
+    "description": "NLP analysis of sentiment patterns in political tweets.",
+    "links": {
+      "repo": ""
+    }
   }
 ]

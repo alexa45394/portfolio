@@ -3,25 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact</title>
+  <title>Correspondence · Alexa Maxon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Monsieur+La+Doulaise&family=Petit+Formal+Script&display=swap" />
+  <script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"night":"day")}catch(e){}</script>
   <link rel="stylesheet" href="../style.css" />
-  <script type="module" src="../global.js"></script>
 </head>
 <body>
-  <h1>Contact</h1>
+  <main>
+    <p class="kicker">Correspondence</p>
+    <h1>Contact</h1>
+    <p class="lede"><a href="mailto:almaxon@ucsd.edu">almaxon@ucsd.edu</a></p>
 
-  <form action="mailto:almaxon@ucsd.edu">
-    <label>
-      Subject:
-      <input name="subject" value="Hello!" />
-    </label>
+    <form action="mailto:almaxon@ucsd.edu">
+      <label>
+        Subject
+        <input name="subject" value="Hello" />
+      </label>
+      <label>
+        Letter
+        <textarea name="body">Dear Alexa,</textarea>
+      </label>
+      <button type="submit">Send</button>
+    </form>
+  </main>
 
-    <label>
-      Message:
-      <textarea name="body">Hi Alexandra,</textarea>
-    </label>
-
-    <button type="submit">Send</button>
-  </form>
+  <script src="../global.js" type="module"></script>
 </body>
 </html>
