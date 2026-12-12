@@ -1899,10 +1899,6 @@ body.landing {
   --sky-low: #26355a; /* night: a shade lighter */
 }
 
-/* inner pages sit lower in the sky */
-:root:has(body:not(.landing)) {
-  --paper: var(--sky-low);
-}
 
 /* the drop: the card slides up and away, the sky shaft follows */
 .sky-shaft {
@@ -1913,7 +1909,7 @@ body.landing {
   height: 200vh;
   z-index: 50;
   pointer-events: none;
-  background: linear-gradient(to bottom, var(--paper), var(--sky-low) 55%);
+  background: linear-gradient(to bottom, var(--paper), var(--sky-low) 45%, var(--paper));
   animation: rise 1.4s forwards;
 }
 
@@ -2068,4 +2064,234 @@ body.descending > :not(.sky-shaft) {
   font-size: 0.9rem;
   color: var(--muted);
   font-style: italic;
+}
+
+/* ---------- the sketchbook on Curiosities: a book you flip through ---------- */
+.book {
+  --page: color-mix(in srgb, var(--paper) 70%, #fff);
+  margin: 2rem auto 1rem;
+  max-width: 58rem;
+  user-select: none;
+}
+
+:root[data-theme="night"] .book,
+:root[data-theme="dark"] .book {
+  --page: color-mix(in srgb, var(--paper) 93%, #fff);
+}
+
+.book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  aspect-ratio: 3 / 2;
+  perspective: 2200px;
+}
+
+.book-page,
+.leaf-face {
+  position: relative;
+  background: var(--page);
+  border: 1px solid var(--line);
+  padding: 7% 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.book-page.left,
+.leaf-face.back {
+  border-right: none;
+  box-shadow: inset -1px 0 0 var(--line);
+}
+
+/* a few sheets showing at the outer edges */
+.book-page.left:not(.blank) {
+  outline: 1px solid var(--line);
+  outline-offset: 3px;
+  clip-path: inset(-4px 0 -4px -4px);
+}
+.book-page.right:not(.blank) {
+  outline: 1px solid var(--line);
+  outline-offset: 3px;
+  clip-path: inset(-4px -4px -4px 0);
+}
+
+.book-page.blank {
+  visibility: hidden;
+}
+
+.book-page img,
+.leaf-face img {
+  display: block;
+  max-width: 100%;
+  max-height: 82%;
+  object-fit: contain;
+}
+
+.book-page figcaption,
+.leaf-face figcaption {
+  margin-top: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.book figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-height: 100%;
+  min-height: 0;
+}
+
+.book-cover {
+  text-align: center;
+}
+
+.book-cover h3 {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: clamp(1.2rem, 2.6vw, 2rem);
+  margin: 0;
+  text-align: center;
+}
+
+.book-cover p {
+  margin: 0.8rem 0 0;
+  font-family: "Petit Formal Script", cursive;
+  font-size: 1.25rem;
+  color: var(--accent);
+}
+
+.book-page .page-no,
+.leaf-face .page-no {
+  position: absolute;
+  bottom: 3.5%;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.left .page-no,
+.back .page-no {
+  left: 6%;
+}
+.right .page-no,
+.front .page-no {
+  right: 6%;
+}
+
+/* the turning sheet */
+.leaf {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  z-index: 3;
+}
+.leaf.forward {
+  left: 50%;
+  transform-origin: 0 50%;
+  animation: turn-forward 0.6s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+}
+.leaf.backward {
+  left: 0;
+  transform-origin: 100% 50%;
+  animation: turn-back 0.6s cubic-bezier(0.45, 0, 0.3, 1) forwards;
+}
+.leaf-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.leaf-face.back {
+  transform: rotateY(180deg);
+}
+
+@keyframes turn-forward {
+  to {
+    transform: rotateY(-180deg);
+  }
+}
+@keyframes turn-back {
+  to {
+    transform: rotateY(180deg);
+  }
+}
+
+.book-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.1rem;
+  font-size: 0.95rem;
+}
+.book-nav button {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  color: var(--ink);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.book-nav button:hover:not(:disabled) {
+  border-bottom-color: var(--accent);
+}
+.book-nav button:disabled {
+  color: var(--faint);
+  cursor: default;
+}
+.book-nav .count {
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+}
+.book-spread [data-turn] {
+  cursor: pointer;
+}
+
+/* phones: one page at a time */
+@media (max-width: 700px) {
+  .book-spread {
+    grid-template-columns: 1fr;
+    aspect-ratio: 3 / 4;
+  }
+  .book-page.left {
+    display: none;
+  }
+  .book-page.right {
+    border-left: 1px solid var(--line);
+  }
+  .leaf.forward {
+    left: 0;
+    width: 100%;
+  }
+  .leaf.backward {
+    left: 0;
+    width: 100%;
+    transform-origin: 0 50%;
+    animation-name: turn-back-single;
+  }
+}
+@keyframes turn-back-single {
+  from {
+    transform: rotateY(-180deg);
+  }
+  to {
+    transform: rotateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    animation-duration: 0.01s !important;
+  }
 }
