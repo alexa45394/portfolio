@@ -397,7 +397,7 @@ function Landing() {
       <h1 class="name" id="name">
         ${nameFile ? html`<img src=${assetURL(nameFile)} alt="Alexa Maxon" />` : "Alexa Maxon"}
       </h1>
-      <p class="tagline">data science, illustration & puzzles</p>
+      <p class="tagline">data science & illustration</p>
       <svg class="rule" viewBox="0 0 112 9" aria-hidden="true">
         <path d="M0 4.5H48M64 4.5H112" stroke="currentColor" stroke-width="1" />
         <circle cx="56" cy="4.5" r="2.2" fill="currentColor" />

@@ -1,34 +1,5 @@
 [
   {
-    "id": "markets-break",
-    "title": "Who Wins When Markets Break?",
-    "tier": "big",
-    "tab": "data",
-    "featured": true,
-    "status": "shipped",
-    "year": "2026",
-    "description": "A group project for DSC 106. It puts old money (gold, bonds, banks, energy) and new money (tech, crypto, innovation stocks) through the same six market crises and shows what $100 in each became.",
-    "question": "Do the assets people call safe actually hold up when markets break?",
-    "building": [],
-    "stack": [
-      "D3",
-      "JavaScript"
-    ],
-    "learning": "",
-    "links": {
-      "repo": "https://github.com/alexa45394/finance-episodes",
-      "demo": "https://alexamaxon.com/finance-episodes/",
-      "walkthrough": ""
-    },
-    "embed": "",
-    "illustration": "markets-break",
-    "areas": [
-      "Data Analytics",
-      "Research"
-    ],
-    "results": []
-  },
-  {
     "id": "language-recommender",
     "title": "Language learning app",
     "tier": "big",
@@ -193,6 +164,35 @@
     "results": []
   },
   {
+    "id": "markets-break",
+    "title": "Who Wins When Markets Break?",
+    "tier": "big",
+    "tab": "data",
+    "featured": true,
+    "status": "shipped",
+    "year": "2026",
+    "description": "A group project for DSC 106. It puts old money (gold, bonds, banks, energy) and new money (tech, crypto, innovation stocks) through the same six market crises and shows what $100 in each became.",
+    "question": "Do the assets people call safe actually hold up when markets break?",
+    "building": [],
+    "stack": [
+      "D3",
+      "JavaScript"
+    ],
+    "learning": "",
+    "links": {
+      "repo": "https://github.com/alexa45394/finance-episodes",
+      "demo": "https://alexa45394.github.io/finance-episodes/",
+      "walkthrough": ""
+    },
+    "embed": "",
+    "illustration": "markets-break",
+    "areas": [
+      "Data Analytics",
+      "Research"
+    ],
+    "results": []
+  },
+  {
     "id": "game-ai-lab",
     "title": "Board and card game AI lab",
     "tier": "big",
@@ -314,31 +314,6 @@
     },
     "embed": "",
     "illustration": "interests",
-    "draft": true,
-    "areas": [
-      "Creative Work"
-    ],
-    "results": []
-  },
-  {
-    "id": "puzzle-1",
-    "title": "Puzzle (title TBD)",
-    "tier": "big",
-    "tab": "games",
-    "status": "idea",
-    "year": "2026",
-    "description": "A puzzle I made, and what I built alongside it.",
-    "question": "",
-    "building": [],
-    "stack": [],
-    "learning": "",
-    "links": {
-      "repo": "",
-      "demo": "",
-      "walkthrough": ""
-    },
-    "embed": "",
-    "illustration": "puzzle-1",
     "draft": true,
     "areas": [
       "Creative Work"
